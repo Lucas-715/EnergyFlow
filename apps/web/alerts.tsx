@@ -4,6 +4,7 @@ import { Alert, Role, api } from "../../packages/contracts";
 import { AlertPanel, names, states } from "../../packages/ui";
 export type Context = {
   version: 1;
+  request: typeof api;
   query: string;
   role: Role;
   open: (a: Alert) => void;
@@ -17,6 +18,7 @@ export default function Alerts({
   filters,
   set,
   version,
+  request,
 }: Context) {
   const [page, go] = useState(1);
   const choices: Record<string, Record<string, string>> = {
@@ -31,7 +33,7 @@ export default function Alerts({
   const { data, isError, refetch } = useQuery({
     queryKey: [role, path],
     queryFn: ({ signal }) =>
-      api<{ items: Alert[]; total: number }>(path, role, signal),
+      request<{ items: Alert[]; total: number }>(path, role, signal),
   });
   if (version !== 1) throw Error("Contrato incompatível");
   return (

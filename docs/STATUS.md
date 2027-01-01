@@ -56,3 +56,7 @@ Painel confirmado em 00ea054. PostgreSQL nativo 17.12 em loopback, isolado, pass
 ### M6 • contratos, componentes e CI
 
 M5 confirmado em 62151ca. Storybook 10.6.11 compilado após isolar cache e resolver bloqueio de leitura do empacotador. Contrato NestJS gerado e convertido em tipos para o painel. `npm run lint` passou. `npm test` passou 11 testes Jest e 3 pytest, incluindo reprodução pausada, avanço, falha injetada e isolamento. gitleaks 8.28.0 sem achados nos seis commits anteriores. Modelos GitHub, GitLab e Sonar preparados sem comprovar serviços externos. Próximo • verificar falha do remoto em build independente.
+
+### M7A • central independente
+
+Qualidade confirmada em 8218f18. Builds de apps/web e apps/alerts-remote concluídos. `tsc --noEmit` e `npm run test:remote` passaram. Com 4174 fechada, a recusa da conexão é esperada. Verificados aviso, nova tentativa, visão geral e detalhes. Com o módulo servido, a central v1 carregou o filtro de B no Chromium. Próximo • exercitar outbox e recuperação.

@@ -45,7 +45,7 @@ import {
 } from "../../packages/ui";
 import "@fontsource-variable/inter";
 import "./style.css";
-import Alerts from "./alerts";
+import { useCenter } from "./federation";
 import { Settings, Demo } from "./controls";
 
 const client = new QueryClient({
@@ -556,6 +556,7 @@ function App({ identity }: { identity: Awaited<ReturnType<typeof login>> }) {
     identity?.role ??
       (sessionStorage.role === "reader" ? "reader" : "operator"),
   );
+  const center = useCenter(params.get("mf") === "1");
   const day = params.get("day") || "2027-01-05",
     run = params.get("run") || "demo-42";
   const start = Date.parse(
@@ -674,6 +675,7 @@ function App({ identity }: { identity: Awaited<ReturnType<typeof login>> }) {
             <DateRangePicker day={day} onChange={(v) => set("day", v)} />
           </div>
         </div>
+        {center.warning}
         {overview.isError && (
           <p role="alert">
             <TriangleAlert /> Falha de conexão.{" "}
@@ -684,11 +686,15 @@ function App({ identity }: { identity: Awaited<ReturnType<typeof login>> }) {
           </p>
         )}
         {path === "/alerts" ? (
-          <Alerts
-            version={1}
-            {...{ query, role, open, set }}
-            filters={params}
-          />
+          center.render({
+            version: 1,
+            query,
+            role,
+            open,
+            set,
+            filters: params,
+            request: api,
+          })
         ) : path === "/settings" ? (
           <Settings {...{ role, run }} />
         ) : path === "/demo" ? (

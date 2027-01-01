@@ -24,7 +24,10 @@
     "storybook": "storybook dev -h 127.0.0.1 -p 6006 --no-open",
     "storybook:build": "storybook build --quiet",
     "hooks": "husky",
-    "sonar": "sonar-scanner"
+    "sonar": "sonar-scanner",
+    "build:remote": "vite build apps/alerts-remote",
+    "remote": "node tools/serve-remote.mjs",
+    "test:remote": "node tools/remote-check.mjs --offline && node tools/serve-remote.mjs --check"
   },
   "dependencies": {
     "@electric-sql/pglite": "0.6.4",
