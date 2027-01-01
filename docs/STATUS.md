@@ -44,3 +44,7 @@ M1 confirmado em f044498. `jest --runInBand` passou em 4 testes e `tsc --noEmit`
 ### M2b • PostgreSQL e NestJS
 
 M2a confirmado em 7769671. Compilação TypeScript e 8 testes Jest aprovados (22,27 s na última rodada), incluindo Supertest em processo real, PGlite isolado, migration 001, importação HTTP via Python, 30.230 únicos, custos 2,70 e 5,40, C 50/60 e 61 linhas com cabeçalho. Concorrência, 401/403/404/409, validação por item, sobreposição, vigência à meia-noite e preservação do reconhecimento após atraso cobertos. Próximo • compilar React e validar os mesmos dados na tela.
+
+### M3–4 • operação no navegador
+
+API confirmada em 2055ef0. Vite gerou o painel e as cinco rotas. Jest/RTL 2 testes e Playwright 5 cenários aprovados em 19,5 s contra API e banco locais. Inspeção inicial em 1440/768/360, depois segunda passagem com erros e perfis. Ajustados eixo horário, escala móvel, indicação de B e linha de navegação. Evidências em docs/capturas e e2e/energy.spec.ts. Próximo • validar Storybook, inicialização limpa, perfis e automação.

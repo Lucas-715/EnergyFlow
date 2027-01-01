@@ -1,0 +1,73 @@
+import { test, expect } from "@playwright/test";
+for (const width of [1440, 768, 360])
+  test("operação, teclado e exportação " + width, async ({ page }) => {
+    const errors: string[] = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+    page.on("console", (m) => {
+      if (m.type() === "error") errors.push(m.text());
+    });
+    await page.setViewportSize({ width, height: 950 });
+    await page.goto("/overview?day=2027-01-05");
+    const event = page.locator(".event").first();
+    await expect(event).toContainText("Sala B", { timeout: 60000 });
+    await expect(page.locator(".focus")).toContainText("2,70");
+    await expect(page.locator(".comparison")).toContainText("5,40");
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBe(width);
+    await page.screenshot({
+      path: "test-results/painel-" + width + ".png",
+      fullPage: true,
+    });
+    await event.focus();
+    await page.keyboard.press("Enter");
+    await expect(page.getByRole("dialog")).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(event).toBeFocused();
+    await page.getByLabel("Próximo dia").click();
+    await page.reload();
+    await expect(page.getByLabel("Período")).toHaveValue("2027-01-06");
+    await page.getByLabel("Dia anterior").click();
+    await page.locator("a.roomrow").last().click();
+    await page.getByRole("button", { name: "17h – 18h" }).click();
+    await expect(page.locator(".coverage")).toContainText("83,33%");
+    await expect(page.getByRole("table")).toContainText("Sem leitura");
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBe(width);
+    const download = page.waitForEvent("download");
+    await page.getByText("CSV").click();
+    expect((await download).suggestedFilename()).toBe("sala-C.csv");
+    await page.getByLabel("Perfil de demonstração").selectOption("reader");
+    await page.getByRole("link", { name: "Ocorrências", exact: true }).click();
+    await page.getByLabel("Tipo").selectOption("extra");
+    await page.locator(".event").first().click();
+    await expect(page.getByRole("dialog")).toContainText("Apenas consulta");
+    expect(errors).toEqual([]);
+  });
+test("mantém o último valor e recupera a consulta", async ({ page }) => {
+  await page.goto("/overview");
+  await expect(page.locator(".focus")).toBeVisible();
+  await page.route("**/overview?*", (r) => r.abort());
+  await page.getByLabel("Atualizar dados").click();
+  await expect(page.getByRole("alert")).toContainText("Última atualização");
+  await expect(page.locator(".focus")).toContainText("2,70");
+  await page.unrouteAll();
+  await page.getByText("Tentar novamente").click();
+  await expect(page.getByRole("alert")).toHaveCount(0);
+});
+test("visitante e operador, configurações e reenvio", async ({ page }) => {
+  await page.goto("/settings");
+  const rate = page.getByLabel("Tarifa em R$/kWh");
+  await rate.fill("-1");
+  expect(await rate.evaluate((i: HTMLInputElement) => i.checkValidity())).toBe(
+    false,
+  );
+  await page.getByLabel("Segunda").fill("10:00-12:00, 11:00-18:00");
+  await rate.fill("0.9");
+  await page.getByText("Salvar vigência").click();
+  await expect(page.getByRole("status")).toContainText("sobrepostos");
+  await page.getByRole("link", { name: "Simulação" }).click();
+  await page.getByText("Reenviar lote de B").click();
+  await expect(page.getByRole("status")).toContainText("20 leituras repetidas");
+});
