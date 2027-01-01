@@ -6,7 +6,7 @@ Pasta dedicada sem histórico, remoto oficial sem referências (exit 0), main no
 
 ## Capacidades locais
 
-Inventário de projeto, usuário, plugins e catálogo inicial sem estas skills. Instaladas no projeto em .agents/skills, sem ativação global. Conferidos nomes, descrições, licenças, referências Markdown, ausência de links e igualdade de hash dos auxiliares. Instruções acessíveis por leitura local. As cinco estão instaladas, aguardando confirmação de recarga no seletor do host. A descoberta em disco encontrou os nove módulos. [Escopo e recarga](https://developers.openai.com/codex/skills/).
+Inventário de projeto, usuário, plugins e catálogo inicial sem estas skills. Instaladas no projeto em .agents/skills, sem ativação global. Conferidos nomes, descrições, licenças, referências Markdown, ausência de links e igualdade de hash dos auxiliares. Instruções acessíveis por leitura local. Na retomada, as cinco capacidades foram reconhecidas no catálogo do host, incluindo quatro módulos Superpowers e grilling. Os nove módulos estão em disco. O arquivo grill-me restringe a invocação automática e a entrada ativa é grilling. Não houve reinstalação. [Escopo e recarga](https://developers.openai.com/codex/skills/).
 
 |Origem|Revisão|Módulos validados|Uso previsto|
 |---|---|---|---|
@@ -16,22 +16,35 @@ Inventário de projeto, usuário, plugins e catálogo inicial sem estas skills. 
 |cloudflare/security-audit-skill|ff8913ca900023b4b50b7d0db54fb9c321d7d29f|security-audit|Revisão defensiva manual sem auditoria externa|
 |pbakaus/impeccable|b6ac55db8e4d880695f2a5f03dc39e9facf0e839|impeccable, referências e NOTICE|Aplicação manual das referências, sem launcher que baixa executável|
 
-## Matriz e plano de verificação
+## Matriz final das dez páginas
 
-|Página|Prioridade|Requisito|Arquivo alvo|Teste ou evidência esperada|Situação|
+|Página|Prioridade|Requisito|Arquivo|Teste ou evidência|Situação|
 |---|---|---|---|---|---|
-|1|P0|A e B|apps/bff|3 e 6 kWh, R$ 2,70 extra|pendente|
-|2|P0|Cinco rotas|apps/web|Playwright em três larguras|pendente|
-|3|P0|Eventos|tools/simulator|pytest, 30.230 únicos|pendente|
-|4|P0|Fluxo integrado|apps/bff|HTTP ao navegador|pendente|
-|5|P0|Persistência e perfis|infra|Supertest, isolamento e 403|pendente|
-|6|P0|Regras e previsão|apps/bff, tools|Jest, cobertura, MAE|pendente|
-|7|P1|Qualidade e extensões|.github, apps|CI, falha do remoto|pendente|
-|8|P0|Sequência e retomada|docs/STATUS.md|Diário por marco|documentado|
-|9|P2|Piloto físico|docs/MATERIAIS.md|Tabela e limites|pendente|
-|10|P1|Entrega|README.md, docs|Roteiro, teste limpo, desempenho|pendente|
+|1|P0|Comparar A e B|apps/bff/energy.ts|energy.spec.ts e api.spec.ts, 3 e 6 kWh, R$ 2,70 extra|implementado e testado|
+|2|P0|Cinco rotas e evidência por sala|apps/web/main.tsx|e2e/energy.spec.ts e docs/capturas, 360, 768 e 1440 px|implementado e testado|
+|3|P0|Semana sintética e reenvio|tools/simulator/simulator.py|pytest e Supertest, 30.230 únicos de 30.240 esperados|implementado e testado|
+|4|P0|Fluxo de ponta a ponta|apps/bff/main.ts, packages/contracts|Playwright, API e CSV conferidos por tools/measure.mjs|implementado e testado|
+|5|P0|Banco, autorização e execuções|infra/migrations, apps/bff/auth.ts|PostgreSQL, PGlite, 401/403/404/409, tools/oidc-check.mjs|implementado e testado|
+|6|P0|Episódios, lacunas e previsão|apps/bff/rules.ts, tools/forecast|Jest, C com 50/60 e MAE 0,14801 kWh|implementado e testado|
+|7|P1|CI, central, mensageria e telemetria|.github, apps/alerts-remote, apps/bff/worker.ts|Actions, test:remote, queue-check.mjs e OTLP local|implementado e testado|
+|7|P2|Perfis de infraestrutura, painel Grafana, SonarQube e modelo GitLab|infra, .gitlab-ci.yml|Arquivos presentes, sem execução integrada dos serviços|implementado sem validação|
+|8|P0|Sequência e retomada|docs/STATUS.md|Histórico Git e diário abaixo|documentado|
+|9|P2|Hipótese de piloto físico|docs/MATERIAIS.md|Quantidades, adaptador, referências e limites profissionais|documentado|
+|10|P1|Entrega e avaliação local|README.md, docs/DEMO.md, docs/VERIFICACAO.md|Vídeo local, inicialização isolada, 40 consultas por rodada, testes e rubrica|implementado e testado|
+|10|P1|Avaliação com três colegas|docs/DEMO.md|Protocolo pronto, nenhum participante ou resultado atribuído|pendente|
 
-Próximo passo • criar e rodar o teste de 120 minutos com reenvio, inicialmente vermelho. Ao retomar, executar `git status -sb`, conferir origin e skills antes de continuar.
+## Como retomar
+
+- [x] Aplicação, perfis locais, suíte, comparação numérica e gravação.
+- [x] Referências de engenharia, decisões, roteiro e [avaliação](VERIFICACAO.md).
+- [ ] Validar Compose, Grafana e SonarQube com Docker disponível.
+- [ ] Conduzir as três sessões de uso e testar com leitor de tela.
+
+Primeiro execute `git status -sb` e compare `git rev-parse HEAD` com `git ls-remote origin refs/heads/main`. Confira o inventário das capacidades. Use `npm.cmd run verify` para reproduzir a suíte e `npm.cmd run demo` para abrir o painel. Os próximos passos no diário abaixo refletem o ponto de cada entrega.
+
+## Diário dos marcos
+
+O primeiro passo após a preparação foi escrever um teste de 120 minutos com reenvio, inicialmente vermelho.
 
 ### M1 • simulador e energia
 
@@ -98,3 +111,7 @@ Commit 8d7d445 e [CI](https://github.com/Lucas-715/EnergyFlow/actions/runs/53178
 ### M8d • leitura por teclado e verificação isolada
 
 a2b39ff confirmado. axe-core 4.11.1 sinalizou a tabela de leituras em 360 px. Atribuímos foco, nome e contorno às duas áreas de tabela. Reteste das cinco rotas em 360, 768 e 1440 px sem violações automáticas nas regras selecionadas. Verificação adicional das cores computadas em amostras de texto com contraste de 5,65 a 14,15 para 1. A cópia isolada atualizada passou `pnpm verify` com 17 Jest, 5 pytest e 6 Playwright, incluindo rolagem pela seta para a direita. Reinício com `npm run down` e `npm run demo` verificado. Próximo • conferir links, registrar matriz final e comparar hashes.
+
+### M8 • fechamento da entrega local
+
+b96e994 conferido na main remota. A CI de a2b39ff [passou](https://github.com/Lucas-715/EnergyFlow/actions/runs/53179102214). Suíte final na pasta principal com `npm run verify` passou em lint, build, 17 Jest, 5 pytest e 6 Playwright. Contratos regenerados sem diferenças. Conferidos 47 links locais, respostas 200 das cinco rotas e da saúde, 30.230 leituras após reinício e gitleaks sem achados no histórico anterior a este commit. Roteiro, matriz, resultados, limitações e notas publicados na documentação. Para retomar, execute `git status -sb` e siga a seção Como retomar acima. As verificações de serviços opcionais e a avaliação com pessoas permanecem separadas da entrega local.
