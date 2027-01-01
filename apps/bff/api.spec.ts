@@ -290,3 +290,21 @@ test("pausa não inventa minutos, avanço isola o futuro e reenvio não altera o
       .valid,
   ).toBe(1440);
 });
+
+test("avanços concorrentes partem do último minuto confirmado", async () => {
+  const {
+    body: { id },
+  } = await client
+    .post("/demo/runs")
+    .set(op)
+    .send({ scenario: "replay" })
+    .expect(201);
+  const step = () =>
+    client
+      .patch("/demo/runs/" + id)
+      .set(op)
+      .send({ speed: 0, advance: 120 })
+      .expect(200);
+  const responses = await Promise.all([step(), step()]);
+  expect(responses.map((r) => r.body.observed).sort()).toEqual([2520, 2640]);
+});

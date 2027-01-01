@@ -288,13 +288,7 @@ class Api {
         advance: z.int().min(1).max(1440).optional(),
       })
       .parse(body);
-    const r = await getRun(db.query, id);
-    if ((a.advance && demo.busy.has(id)) || r.scenario !== "replay")
-      throw new ConflictException("Aguarde a reprodução ou crie uma nova.");
-    await db.query("UPDATE runs SET speed=$2 WHERE id=$1", [id, a.speed]);
-    return a.advance
-      ? demo.load(id, Math.min(week, r.observed + a.advance))
-      : getRun(db.query, id);
+    return demo.clock(runId.parse(id), a.speed, a.advance);
   }
   @Post("demo/runs/:id/retry")
   @access("operator")

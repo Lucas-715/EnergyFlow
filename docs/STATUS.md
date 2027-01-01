@@ -90,3 +90,7 @@ Retomada em 52e889e, local e remoto iguais. As três larguras falharam ao verifi
 ### M8b • revisão de segurança e suíte conjunta
 
 Commit 8d7d445 e [CI](https://github.com/Lucas-715/EnergyFlow/actions/runs/53178297495) confirmados. O iniciador aceitava o perfil leve ao solicitar o completo. Corrigido e retestado com servidor ativo. Remoto desativado sob OIDC e escopos de cliente explícitos no realm. Keycloak 26.8.4 em memória, login leitor e operador, serviço, negação do cabeçalho de teste e ausência de acesso à porta 4174 verificados. `npm run verify` passou 16 Jest, 5 pytest incluindo previsão e 6 Playwright. Contratos regenerados sem diferenças, relatório e teste do remoto passaram. Próximo • fechar documentação, matriz e repetir inicialização limpa.
+
+### M8c • concorrência no relógio
+
+87735e4 chegou à [CI](https://github.com/Lucas-715/EnergyFlow/actions/runs/53178661524). Em uma nova instalação congelada, o avanço após a pausa retornou 409 com um ciclo ainda em andamento. Novo teste simultâneo também reproduziu 409. A fila por execução passou a ordenar os comandos e a reler o minuto observado. Dois avanços de 120 minutos agora chegam a 2.520 e 2.640. `npm run verify` aprovado com 17 Jest, 5 pytest e 6 Playwright. Medição em banco limpo confirmou SQL, API e CSV. Próximo • corrigir foco da área rolável detectado no celular e repetir a suíte isolada.
