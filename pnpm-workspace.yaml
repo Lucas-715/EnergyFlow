@@ -1,0 +1,8 @@
+packages:
+  - apps/*
+  - packages/*
+  - tools/*
+nodeLinker: hoisted
+onlyBuiltDependencies:
+  - esbuild
+  - unrs-resolver

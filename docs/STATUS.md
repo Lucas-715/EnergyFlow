@@ -32,3 +32,7 @@ Inventário de projeto, usuário, plugins e catálogo inicial sem estas skills. 
 |10|P1|Entrega|README.md, docs|Roteiro, teste limpo, desempenho|pendente|
 
 Próximo passo • criar e rodar o teste de 120 minutos com reenvio, inicialmente vermelho. Ao retomar, executar `git status -sb`, conferir origin e skills antes de continuar.
+
+### M1 • simulador e energia
+
+Checkpoint de preparação 6e610f3 conferido em origin/main. Falha inicial por ausência dos dois módulos. `pnpm test` passou com Jest 1 e pytest 3, `tsc --noEmit` sem erros. 120 minutos = 3 kWh e R$ 2,70 com ou sem duplicata. 30.250 mensagens, 30.230 únicas, cinco atrasos. Próximo comando • `pnpm test:api` para validar ingestão com PostgreSQL.
