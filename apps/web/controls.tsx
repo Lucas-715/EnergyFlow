@@ -396,7 +396,12 @@ export function Demo({
         </p>
         <details>
           <summary>Conferir o primeiro dia de teste</summary>
-          <div className="scroll">
+          <div
+            className="scroll"
+            role="region"
+            aria-label="Tabela de previsão"
+            tabIndex={0}
+          >
             <table>
               <caption>Demanda por hora em kWh</caption>
               <thead>

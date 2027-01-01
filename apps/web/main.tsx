@@ -537,7 +537,12 @@ function Details({
           },
         )
       )}
-      <div className="scroll">
+      <div
+        className="scroll"
+        role="region"
+        aria-label="Tabela de leituras"
+        tabIndex={0}
+      >
         <table>
           <caption>Leituras · America/Fortaleza</caption>
           <thead>

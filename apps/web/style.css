@@ -92,6 +92,7 @@ button:hover:not(:disabled),
 .roomrow:hover {
   background: #eff7f5;
 }
+.scroll:focus-visible,
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,

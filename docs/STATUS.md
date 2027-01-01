@@ -94,3 +94,7 @@ Commit 8d7d445 e [CI](https://github.com/Lucas-715/EnergyFlow/actions/runs/53178
 ### M8c • concorrência no relógio
 
 87735e4 chegou à [CI](https://github.com/Lucas-715/EnergyFlow/actions/runs/53178661524). Em uma nova instalação congelada, o avanço após a pausa retornou 409 com um ciclo ainda em andamento. Novo teste simultâneo também reproduziu 409. A fila por execução passou a ordenar os comandos e a reler o minuto observado. Dois avanços de 120 minutos agora chegam a 2.520 e 2.640. `npm run verify` aprovado com 17 Jest, 5 pytest e 6 Playwright. Medição em banco limpo confirmou SQL, API e CSV. Próximo • corrigir foco da área rolável detectado no celular e repetir a suíte isolada.
+
+### M8d • leitura por teclado e verificação isolada
+
+a2b39ff confirmado. axe-core 4.11.1 sinalizou a tabela de leituras em 360 px. Atribuímos foco, nome e contorno às duas áreas de tabela. Reteste das cinco rotas em 360, 768 e 1440 px sem violações automáticas nas regras selecionadas. Verificação adicional das cores computadas em amostras de texto com contraste de 5,65 a 14,15 para 1. A cópia isolada atualizada passou `pnpm verify` com 17 Jest, 5 pytest e 6 Playwright, incluindo rolagem pela seta para a direita. Reinício com `npm run down` e `npm run demo` verificado. Próximo • conferir links, registrar matriz final e comparar hashes.
