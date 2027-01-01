@@ -400,6 +400,14 @@ function Details({
   }
   const path = "rooms/" + id + "/series?" + range + "&resolution=" + res;
   const result = useData<Series>(path, role, true);
+  // O agregado horário não localiza os minutos ausentes dentro de cada hora.
+  const minutePath = "rooms/" + id + "/series?" + range + "&resolution=minute";
+  const detail = useQuery({
+    queryKey: [role, minutePath],
+    queryFn: ({ signal }) => api<Series>(minutePath, role, signal),
+    enabled: res === "hour",
+    refetchInterval: 5000,
+  });
   const d = result.data;
   async function csv() {
     try {
@@ -422,7 +430,8 @@ function Details({
       </p>
     );
   const a = d.points;
-  const gap = a.find((p) => p.power_avg_w === null);
+  const chart = res === "hour" ? (detail.data?.points ?? []) : a;
+  const gap = chart.find((p) => p.power_avg_w === null);
   return (
     <section className="panel detail">
       <div className="between">
@@ -487,32 +496,46 @@ function Details({
           Sem leitura
         </span>
       </div>
-      {(["power_avg_w", "temperature_c", "humidity_pct"] as const).map(
-        (key, i) => {
-          const unit = ["W", "°C", "%"][i],
-            label = ["Potência", "Temperatura", "Umidade"][i];
-          const values = a.map((p) => p[key] ?? 0);
-          const max = Math.max(...values, [1500, 35, 100][i]);
-          return (
-            <div key={key}>
-              <h3>
-                {label} · {unit}{" "}
-                <small>
-                  até {num(max, 1)} {unit}
-                </small>
-              </h3>
-              <EnergyChart
-                label={label}
-                unit={unit}
-                max={max}
-                min={Math.min(0, ...values)}
-                height={120}
-                color={colors[i]}
-                samples={a.map((p) => [p.at, p[key], +p.open])}
-              />
-            </div>
-          );
-        },
+      {res === "hour" && (
+        <p>
+          Gráficos por minuto para preservar as lacunas. A tabela e o CSV usam
+          médias horárias.
+        </p>
+      )}
+      {res === "hour" && !detail.data ? (
+        <p role="status">
+          {detail.isError
+            ? "Falha ao carregar os gráficos por minuto."
+            : "Buscando minutos…"}
+        </p>
+      ) : (
+        (["power_avg_w", "temperature_c", "humidity_pct"] as const).map(
+          (key, i) => {
+            const unit = ["W", "°C", "%"][i],
+              label = ["Potência", "Temperatura", "Umidade"][i];
+            const values = chart.map((p) => p[key] ?? 0);
+            const max = Math.max(...values, [1500, 35, 100][i]);
+            return (
+              <div key={key}>
+                <h3>
+                  {label} · {unit}{" "}
+                  <small>
+                    até {num(max, 1)} {unit}
+                  </small>
+                </h3>
+                <EnergyChart
+                  label={label}
+                  unit={unit}
+                  max={max}
+                  min={Math.min(0, ...values)}
+                  height={120}
+                  color={colors[i]}
+                  samples={chart.map((p) => [p.at, p[key], +p.open])}
+                />
+              </div>
+            );
+          },
+        )
       )}
       <div className="scroll">
         <table>
@@ -536,8 +559,16 @@ function Details({
               <tr key={p.at}>
                 <td>{stamp(p.at)}</td>
                 <td>{power(p.power_avg_w)}</td>
-                <td>{num(p.temperature_c)} °C</td>
-                <td>{num(p.humidity_pct)}%</td>
+                <td>
+                  {p.temperature_c === null
+                    ? "Sem leitura"
+                    : num(p.temperature_c) + " °C"}
+                </td>
+                <td>
+                  {p.humidity_pct === null
+                    ? "Sem leitura"
+                    : num(p.humidity_pct) + "%"}
+                </td>
                 <td>{p.rate}</td>
                 <td>
                   {p.valid}/{p.expected}

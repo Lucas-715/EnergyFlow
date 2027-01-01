@@ -82,3 +82,7 @@ Infra confirmada em ef6a8e2 e [CI aprovada](https://github.com/Lucas-715/EnergyF
 ### Revisão de persistência dos filtros
 
 Evidências confirmadas em 5f9309f. Reproduzido o retorno indevido de 83,33% para 99,31% após recarregar detalhes de C. Recorte horário, resolução, escala do painel e prédio passaram à URL. TypeScript, Vite e três testes Playwright com recarga passaram em 5,5 s. Próximo • `npm run verify` para fechar a revisão conjunta.
+
+### Revisão do gráfico horário
+
+Retomada em 52e889e, local e remoto iguais. As três larguras falharam ao verificar o fim do recorte de C em resolução horária. O gráfico tratava um agregado como um minuto. Agora lê minutos com cache enquanto tabela e CSV mantêm o agregado. A lacuna continua explícita nas três grandezas. Build e 6 testes Playwright aprovados em 20,3 s na etapa de navegador. Próximo • validar separação entre perfis e rodar `npm run verify`.

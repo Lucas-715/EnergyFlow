@@ -41,6 +41,13 @@ for (const width of [1440, 768, 360])
     await page.reload();
     await expect(page.locator(".coverage")).toContainText("83,33%");
     await expect(page.getByRole("table")).toContainText("Sem leitura");
+    await page.getByLabel("Resolução").selectOption("hour");
+    await expect(page.locator("tbody tr")).toHaveCount(1);
+    await expect(page.locator(".ticks").first()).toContainText("18:00");
+    await expect(page.locator(".chart title")).toHaveCount(3);
+    await expect(page.locator("tbody")).toContainText("50/60");
+    await page.getByLabel("Resolução").selectOption("minute");
+    await expect(page.getByRole("table")).toContainText("Sem leitura");
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBe(width);
