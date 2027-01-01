@@ -36,9 +36,14 @@ if (!existsSync(path)) {
     sslRequired: "external",
     registrationAllowed: false,
     roles: { realm: roles },
+    scopeMappings: [
+      { client: "energyflow-web", roles: ["reader", "operator"] },
+      { client: "energyflow-ingest", roles: ["ingest"] },
+    ],
     clients: [
       {
         clientId: "energyflow-web",
+        fullScopeAllowed: false,
         protocol: "openid-connect",
         publicClient: true,
         standardFlowEnabled: true,
@@ -50,6 +55,7 @@ if (!existsSync(path)) {
       },
       {
         clientId: "energyflow-ingest",
+        fullScopeAllowed: false,
         protocol: "openid-connect",
         publicClient: false,
         standardFlowEnabled: false,

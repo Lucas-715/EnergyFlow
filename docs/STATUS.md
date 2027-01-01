@@ -86,3 +86,7 @@ Evidências confirmadas em 5f9309f. Reproduzido o retorno indevido de 83,33% par
 ### Revisão do gráfico horário
 
 Retomada em 52e889e, local e remoto iguais. As três larguras falharam ao verificar o fim do recorte de C em resolução horária. O gráfico tratava um agregado como um minuto. Agora lê minutos com cache enquanto tabela e CSV mantêm o agregado. A lacuna continua explícita nas três grandezas. Build e 6 testes Playwright aprovados em 20,3 s na etapa de navegador. Próximo • validar separação entre perfis e rodar `npm run verify`.
+
+### M8b • revisão de segurança e suíte conjunta
+
+Commit 8d7d445 e [CI](https://github.com/Lucas-715/EnergyFlow/actions/runs/53178297495) confirmados. O iniciador aceitava o perfil leve ao solicitar o completo. Corrigido e retestado com servidor ativo. Remoto desativado sob OIDC e escopos de cliente explícitos no realm. Keycloak 26.8.4 em memória, login leitor e operador, serviço, negação do cabeçalho de teste e ausência de acesso à porta 4174 verificados. `npm run verify` passou 16 Jest, 5 pytest incluindo previsão e 6 Playwright. Contratos regenerados sem diferenças, relatório e teste do remoto passaram. Próximo • fechar documentação, matriz e repetir inicialização limpa.

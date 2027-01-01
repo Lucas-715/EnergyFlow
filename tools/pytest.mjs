@@ -6,7 +6,15 @@ const local =
     : ".venv/bin/python";
 const result = spawnSync(
   existsSync(local) ? local : "python",
-  ["-m", "pytest", "tools/simulator", "-q"],
+  [
+    "-m",
+    "pytest",
+    "tools/simulator",
+    "tools/forecast",
+    "-o",
+    "cache_dir=.local/pytest",
+    "-q",
+  ],
   { stdio: "inherit" },
 );
 process.exitCode = result.status ?? 1;

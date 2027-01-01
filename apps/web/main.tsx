@@ -613,7 +613,7 @@ function App({ identity }: { identity: Awaited<ReturnType<typeof login>> }) {
     identity?.role ??
       (sessionStorage.role === "reader" ? "reader" : "operator"),
   );
-  const center = useCenter(params.get("mf") === "1");
+  const center = useCenter(!identity && params.get("mf") === "1");
   const day = params.get("day") || "2027-01-05",
     run = /^[\w-]{1,60}$/.test(params.get("run") ?? "")
       ? params.get("run")!

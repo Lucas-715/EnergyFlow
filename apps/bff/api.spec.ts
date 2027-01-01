@@ -51,6 +51,28 @@ test("sem sessão, serviço sem acesso de leitura, visitante sem escrita", async
   await client.post("/demo/runs").set(reader).send({}).expect(403);
   await client.patch("/alerts/1").set(reader).send({}).expect(403);
 });
+test("restringe origem, host, tamanho do lote e identidade de serviço", async () => {
+  await client
+    .get("/rooms")
+    .set(reader)
+    .set("Origin", "https://example.invalid")
+    .expect(403);
+  await client
+    .get("/rooms")
+    .set(reader)
+    .set("Host", "example.invalid")
+    .expect(403);
+  await client
+    .post("/readings/batch")
+    .set({ "x-demo-role": "ingest" })
+    .send([event])
+    .expect(401);
+  await client
+    .post("/readings/batch")
+    .set(service)
+    .send(Array(1001).fill(event))
+    .expect(400);
+});
 test("importa uma semana, calcula o dia, confere a lacuna, CSV e semana inteira", async () => {
   const { body: b } = await client
     .get("/overview")

@@ -7,7 +7,11 @@ const browser = await chromium.launch();
 try {
   for (const name of ["reader", "operator"]) {
     const page = await browser.newPage();
-    await page.goto(url + "/overview");
+    const remotes = [];
+    page.on("request", (req) => {
+      if (new URL(req.url()).port === "4174") remotes.push(req.url());
+    });
+    await page.goto(url + "/overview?mf=1");
     await page.locator("#username").waitFor({ timeout: 15000 });
     assert.equal(
       new URL(page.url()).searchParams.get("code_challenge_method"),
@@ -24,6 +28,7 @@ try {
       name === "operator",
     );
     console.log(name, "OK");
+    assert.deepEqual(remotes, []);
     await page.close();
   }
   const token = await fetch(

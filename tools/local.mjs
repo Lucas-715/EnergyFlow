@@ -26,6 +26,9 @@ if (command === "down") {
     );
   console.log(base + "/overview?run=" + (await res.json()).id);
 } else if (active?.ok) {
+  const state = await active.json();
+  if (!state.ready || !state.simulated || state.local !== (command !== "full"))
+    throw Error("Outro perfil está ativo. Encerre-o antes da troca de perfil.");
   console.log("Servidor em execução em " + base + "/overview");
 } else {
   if (active) throw Error("Porta em uso ou carga em andamento.");
