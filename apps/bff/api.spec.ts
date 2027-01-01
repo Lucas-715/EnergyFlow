@@ -228,3 +228,43 @@ test("virada do dia, vigência, sobreposição, correção tardia e histórico",
     },
   ]);
 });
+
+test("pausa não inventa minutos, avanço isola o futuro e reenvio não altera o consumo", async () => {
+  const {
+    body: { id },
+  } = await client
+    .post("/demo/runs")
+    .set(op)
+    .send({ scenario: "replay", fault: true })
+    .expect(201);
+  const summary = async () =>
+    (
+      await client
+        .get("/overview")
+        .set(reader)
+        .query({ ...period, run_id: id })
+        .expect(200)
+    ).body;
+  const before = await summary();
+  expect(before.rooms[0]).toMatchObject({ expected: 960, kwh: 0 });
+  expect(before.alerts).toEqual([]);
+  await client
+    .patch("/demo/runs/" + id)
+    .set(op)
+    .send({ speed: 0, advance: 240 })
+    .expect(200);
+  const after = await summary();
+  expect(after.rooms[1]).toMatchObject({ expected: 1200, kwh: 6 });
+  expect(after.rooms[0].valid).toBe(1190);
+  expect(after.alerts).toHaveLength(3);
+  await client
+    .post("/demo/runs/" + id + "/retry")
+    .set(op)
+    .send({})
+    .expect(201);
+  expect((await summary()).rooms[1].kwh).toBe(6);
+  expect(
+    (await client.get("/overview").set(reader).query(period)).body.rooms[0]
+      .valid,
+  ).toBe(1440);
+});

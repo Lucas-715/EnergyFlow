@@ -1,1 +1,4 @@
-{"name":"@energyflow/contracts","private":true}
+{
+  "name": "@energyflow/contracts",
+  "private": true
+}

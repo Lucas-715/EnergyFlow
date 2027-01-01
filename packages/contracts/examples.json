@@ -1,0 +1,24 @@
+{
+  "valid": {
+    "schema_version": 1,
+    "run_id": "demo-42",
+    "event_id": "demo-42:B:2027-01-05T21:00:00Z",
+    "device_id": "B",
+    "recorded_at": "2027-01-05T21:00:00Z",
+    "interval_s": 60,
+    "power_avg_w": 1500,
+    "temperature_c": 23.4,
+    "humidity_pct": 57
+  },
+  "invalid": {
+    "schema_version": 1,
+    "run_id": "demo-42",
+    "event_id": "test",
+    "device_id": "C",
+    "recorded_at": "2027-01-05T21:00:00Z",
+    "interval_s": 0,
+    "power_avg_w": 0,
+    "temperature_c": null,
+    "humidity_pct": 130
+  }
+}

@@ -1,0 +1,13 @@
+**/dist
+**/generated.ts
+**/openapi.json
+**/node_modules
+pnpm-lock.yaml
+tmp
+.local
+.agents
+.venv
+storybook-static
+test-results
+coverage
+*.png

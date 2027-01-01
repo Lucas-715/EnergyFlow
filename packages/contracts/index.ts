@@ -1,80 +1,18 @@
+import type { operations } from "./generated";
 export type Role = "operator" | "reader";
-export type Run = {
-  id: string;
-  seed: number;
-  scenario: string;
-  observed: number;
-  speed: number;
-  fault: boolean;
-  duplicates: number;
-  accepted: number;
-  created_at: string;
-};
-export type Stats = {
-  valid: number;
-  expected: number;
-  coverage: number | null;
-  kwh: number | null;
-  cost: number | null;
-  temperatureValid: number;
-  humidityValid: number;
-};
+type Summary =
+  operations["Api_summary"]["responses"][200]["content"]["application/json"];
+export type Run = Summary["run"];
+export type Alert = Summary["alerts"][number];
 export type Sample = [number, number | null, number];
-export type Room = Stats & {
-  id: string;
-  last: number | null;
-  power: number | null;
-  rates: string[];
-  alerts: number;
+export type Room = Omit<Summary["rooms"][number], "timeline"> & {
   timeline: Sample[];
 };
-export type Alert = {
-  id: number;
-  kind: "extra" | "offline" | "atypical";
-  room: string;
-  state: "open" | "ack" | "closed";
-  version: number;
-  evidence: {
-    start: number;
-    end: number | null;
-    minutes: number;
-    trigger: number;
-    kwh: number | null;
-    cost: number | null;
-  };
-  history: {
-    actor: string;
-    reason: string;
-    state: Alert["state"];
-    created_at: string;
-  }[];
-};
-export type Overview = {
-  run: Run;
-  rooms: Room[];
-  alerts: Alert[];
-  updated: number;
-};
-export type Series = Stats & {
-  points: (Stats & {
-    at: number;
-    power_avg_w: number | null;
-    temperature_c: number | null;
-    humidity_pct: number | null;
-    open: boolean;
-    rate: string;
-  })[];
-};
-export type Calendar = {
-  watts: number;
-  duration: number;
-  gap: number;
-  percent: number;
-  zone: string;
-  days: number[][][];
-  exceptions: Record<string, number[][]>;
-};
-export type Setting = { rate: string; config: Calendar; since: string };
+export type Overview = Omit<Summary, "rooms"> & { rooms: Room[] };
+export type Series =
+  operations["Api_chart"]["responses"][200]["content"]["application/json"];
+export type Setting =
+  operations["Api_settings"]["responses"][200]["content"]["application/json"][number];
 let bearer: string | undefined;
 export function setBearer(value: string) {
   bearer = value;

@@ -52,3 +52,7 @@ API confirmada em 2055ef0. Vite gerou o painel e as cinco rotas. Jest/RTL 2 test
 ### M5 • identidades e inicialização
 
 Painel confirmado em 00ea054. PostgreSQL nativo 17.12 em loopback, isolado, passou 8 testes do BFF em 12,27 s. Keycloak 26.8.4 na JVM 21 importou o realm gerado localmente. `node tools/oidc-check.mjs` aprovou login S256 de reader e operator, acesso de serviço e 401 do cabeçalho de demo com NODE_ENV de produção. Nova rodada em PGlite com `npm test` passou Jest 10 e pytest 3. Compose sem execução neste host. Próximo • Storybook, contratos e automação de qualidade.
+
+### M6 • contratos, componentes e CI
+
+M5 confirmado em 62151ca. Storybook 10.6.11 compilado após isolar cache e resolver bloqueio de leitura do empacotador. Contrato NestJS gerado e convertido em tipos para o painel. `npm run lint` passou. `npm test` passou 11 testes Jest e 3 pytest, incluindo reprodução pausada, avanço, falha injetada e isolamento. gitleaks 8.28.0 sem achados nos seis commits anteriores. Modelos GitHub, GitLab e Sonar preparados sem comprovar serviços externos. Próximo • verificar falha do remoto em build independente.

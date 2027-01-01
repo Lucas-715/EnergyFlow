@@ -1,4 +1,5 @@
 import "reflect-metadata";
+import { describeAPI } from "./contract";
 import { issuer, verifyIdentity } from "./auth";
 import {
   watchFile,
@@ -331,7 +332,7 @@ async function main() {
   if (process.argv.includes("--contract")) {
     writeFileSync(
       "packages/contracts/openapi.json",
-      JSON.stringify(doc, null, 2) + "\n",
+      JSON.stringify(describeAPI(doc), null, 2) + "\n",
     );
     return app.close();
   }

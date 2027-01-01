@@ -1,0 +1,34 @@
+stages: [validacao, testes, build]
+default:
+  image: node:24-bookworm
+  before_script:
+    - npm install -g pnpm@10.34.11
+    - pnpm install --frozen-lockfile
+validar:
+  stage: validacao
+  script: pnpm lint
+segredos:
+  stage: validacao
+  image:
+    name: zricethezav/gitleaks:v8.28.0
+    entrypoint: [""]
+  before_script: []
+  script: gitleaks git --redact
+testar:
+  stage: testes
+  script:
+    - apt-get update && apt-get install -y python3-venv
+    - python3 -m venv .venv && . .venv/bin/activate
+    - pip install -r tools/simulator/requirements.txt
+    - pnpm exec playwright install --with-deps chromium
+    - pnpm verify
+  artifacts:
+    when: always
+    paths: [coverage, test-results]
+construir:
+  stage: build
+  script:
+    - pnpm build
+    - pnpm storybook:build
+  artifacts:
+    paths: [apps/web/dist, storybook-static]

@@ -8,8 +8,8 @@
   },
   "scripts": {
     "test:api": "tsc -p tsconfig.api.json && jest --runInBand apps/bff",
-    "test:sim": "python -m pytest tools/simulator -q",
-    "test": "tsc -p tsconfig.api.json && jest --runInBand && python -m pytest tools/simulator -q",
+    "test:sim": "node tools/pytest.mjs",
+    "test": "tsc -p tsconfig.api.json && jest --runInBand --coverage && node tools/pytest.mjs",
     "build:api": "tsc -p tsconfig.api.json",
     "build": "tsc --noEmit && tsc -p tsconfig.api.json && vite build apps/web",
     "demo": "npm run build && node tools/local.mjs",
@@ -17,8 +17,14 @@
     "down": "node tools/local.mjs down",
     "reset-demo": "node tools/local.mjs reset-demo",
     "e2e": "playwright test",
-    "verify": "npm test && npm run build && npm run e2e",
-    "oidc": "node tools/oidc-check.mjs"
+    "verify": "npm run lint && npm test && npm run build && npm run e2e",
+    "oidc": "node tools/oidc-check.mjs",
+    "lint": "eslint apps packages tools e2e && prettier --check apps packages e2e tools .storybook infra/realm.mjs",
+    "contracts": "tsc -p tsconfig.api.json && node dist/apps/bff/main.js --contract && openapi-typescript packages/contracts/openapi.json -o packages/contracts/generated.ts",
+    "storybook": "storybook dev -h 127.0.0.1 -p 6006 --no-open",
+    "storybook:build": "storybook build --quiet",
+    "hooks": "husky",
+    "sonar": "sonar-scanner"
   },
   "dependencies": {
     "@electric-sql/pglite": "0.6.4",
