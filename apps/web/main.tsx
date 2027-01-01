@@ -547,12 +547,14 @@ function Pager({
   );
 }
 
-function App() {
+import { login } from "./login";
+function App({ identity }: { identity: Awaited<ReturnType<typeof login>> }) {
   const { pathname: path, search } = useLocation(),
     [params, update] = useSearchParams();
   const [selected, open] = useState<Alert | null>(null);
   const [role, switchRole] = useState<Role>(
-    sessionStorage.role === "reader" ? "reader" : "operator",
+    identity?.role ??
+      (sessionStorage.role === "reader" ? "reader" : "operator"),
   );
   const day = params.get("day") || "2027-01-05",
     run = params.get("run") || "demo-42";
@@ -611,23 +613,29 @@ function App() {
               </Link>
             ))}
           </nav>
-          <label className="profile">
-            <UserRound />
-            {role === "operator" ? "Operador" : "Visitante"}
-            <ChevronDown />
-            <select
-              value={role}
-              aria-label="Perfil de demonstração"
-              onChange={(e) => {
-                sessionStorage.role = e.target.value;
-                switchRole(e.target.value as Role);
-                open(null);
-              }}
-            >
-              <option value="operator">Operador</option>
-              <option value="reader">Visitante</option>
-            </select>
-          </label>
+          {identity ? (
+            <button className="profile text" onClick={identity.logout}>
+              Sair · {role === "operator" ? "Operador" : "Visitante"}
+            </button>
+          ) : (
+            <label className="profile">
+              <UserRound />
+              {role === "operator" ? "Operador" : "Visitante"}
+              <ChevronDown />
+              <select
+                value={role}
+                aria-label="Perfil de demonstração"
+                onChange={(e) => {
+                  sessionStorage.role = e.target.value;
+                  switchRole(e.target.value as Role);
+                  open(null);
+                }}
+              >
+                <option value="operator">Operador</option>
+                <option value="reader">Visitante</option>
+              </select>
+            </label>
+          )}
         </div>
       </header>
       <main className="wrap">
@@ -712,10 +720,22 @@ function App() {
     </>
   );
 }
-createRoot(document.getElementById("root")!).render(
-  <QueryClientProvider client={client}>
-    <BrowserRouter>
-      <App />
-    </BrowserRouter>
-  </QueryClientProvider>,
-);
+const root = createRoot(document.getElementById("root")!);
+login()
+  .then((identity) =>
+    root.render(
+      <QueryClientProvider client={client}>
+        <BrowserRouter>
+          <App identity={identity} />
+        </BrowserRouter>
+      </QueryClientProvider>,
+    ),
+  )
+  .catch(() =>
+    root.render(
+      <main className="wrap">
+        <h2>Não foi possível iniciar a sessão.</h2>
+        <button onClick={() => location.reload()}>Tentar novamente</button>
+      </main>,
+    ),
+  );

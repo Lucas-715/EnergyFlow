@@ -1,4 +1,13 @@
 import "reflect-metadata";
+import { issuer, verifyIdentity } from "./auth";
+import {
+  watchFile,
+  unwatchFile,
+  existsSync,
+  unlinkSync,
+  mkdirSync,
+} from "node:fs";
+let ready = false;
 import { NestFactory } from "@nestjs/core";
 import {
   Module,
@@ -49,6 +58,9 @@ const port = Number(process.env.PORT || 3100);
 const url = "http://127.0.0.1:" + port;
 const local =
   process.env.FLOW_LOCAL === "1" && process.env.NODE_ENV !== "production";
+const simulated =
+  local ||
+  (process.env.FLOW_DEMO === "1" && process.env.NODE_ENV !== "production");
 const token = process.env.INGEST_TOKEN || randomBytes(32).toString("hex");
 let db: Store, demo: Demo;
 type UserRequest = Request & { actor: string; role: string };
@@ -70,7 +82,12 @@ class Guard implements CanActivate {
         throw new UnauthorizedException();
       req.actor = "demo-" + role;
       req.role = role;
-    } else throw new UnauthorizedException();
+    } else if (simulated && auth === "Bearer " + token) {
+      req.role = "ingest";
+      req.actor = "simulator";
+    } else {
+      Object.assign(req, await verifyIdentity(auth));
+    }
     if (req.role !== need && !(req.role === "operator" && need === "reader"))
       throw new ForbiddenException();
     return true;
@@ -133,7 +150,10 @@ const apiBody = (schema: z.ZodType) =>
 @Controller("api/v1")
 class Api {
   @Get("health") @access("public") health() {
-    return db.query("SELECT 1").then(() => ({ ready: true, local }));
+    if (!ready) throw new HttpException("Inicializando simulação", 503);
+    return db
+      .query("SELECT 1")
+      .then(() => ({ ready, local, simulated, issuer }));
   }
   @Get("session") session(@Req() req: UserRequest) {
     return { role: req.role, local };
@@ -243,13 +263,13 @@ class Api {
   @access("operator")
   @apiBody(creation)
   create(@Body() body: unknown) {
-    if (!local) throw new ForbiddenException();
+    if (!simulated) throw new ForbiddenException();
     return demo.create(body);
   }
   @Patch("demo/runs/:id")
   @access("operator")
   async clock(@Param("id") id: string, @Body() body: unknown) {
-    if (!local) throw new ForbiddenException();
+    if (!simulated) throw new ForbiddenException();
     const a = z
       .object({
         speed: z.int().min(0).max(240),
@@ -267,7 +287,7 @@ class Api {
   @Post("demo/runs/:id/retry")
   @access("operator")
   async retry(@Param("id") id: string) {
-    if (!local) throw new ForbiddenException();
+    if (!simulated) throw new ForbiddenException();
     const rows = await db.query(
       `SELECT 1 schema_version,event_id,run_id,device_id,recorded_at,power_avg_w::float8,interval_s,temperature_c::float8,humidity_pct::float8 FROM readings WHERE run_id=$1 AND device_id='B' ORDER BY recorded_at DESC LIMIT 20`,
       [runId.parse(id)],
@@ -327,12 +347,23 @@ async function main() {
     else next();
   });
   await app.listen(port, "127.0.0.1");
-  if (local) await demo.init();
+  if (simulated) await demo.init();
+  ready = true;
+  const control = ".local/server-" + port;
+  if (simulated) {
+    mkdirSync(".local", { recursive: true });
+    writeFileSync(control, String(process.pid));
+    watchFile(control, { interval: 500 }, () => {
+      if (!existsSync(control)) void shutdown();
+    });
+  }
   const timer = setInterval(() => {
-    if (local) demo.tick().catch(() => console.error("Erro no relógio"));
+    if (simulated) demo.tick().catch(() => console.error("Erro no relógio"));
   }, 1000);
   console.log("FLOW_READY " + url + "/overview");
   async function shutdown() {
+    unwatchFile(control);
+    if (simulated && existsSync(control)) unlinkSync(control);
     clearInterval(timer);
     await app.close();
     await db.close();

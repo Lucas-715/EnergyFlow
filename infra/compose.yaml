@@ -1,0 +1,36 @@
+name: energyflow
+services:
+  postgres:
+    image: postgres:17.9-alpine
+    environment:
+      POSTGRES_USER: energyflow
+      POSTGRES_DB: energyflow
+      POSTGRES_PASSWORD: ${PG_PASSWORD:?configure PG_PASSWORD}
+    ports: ["127.0.0.1:55432:5432"]
+    volumes: ["energyflow-pg:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U energyflow"]
+      interval: 3s
+      retries: 25
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.8.4
+    command:
+      [
+        "start-dev",
+        "--import-realm",
+        "--http-port=8180",
+        "--health-enabled=true",
+      ]
+    profiles: ["full"]
+    volumes: ["../.local/keycloak:/opt/keycloak/data/import:ro"]
+    ports: ["127.0.0.1:8180:8180"]
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "bash -c 'exec 3<>/dev/tcp/127.0.0.1/9000 && printf \"GET /health/ready HTTP/1.0\\r\\n\\r\\n\" >&3 && grep -q 200 <&3'",
+        ]
+      interval: 5s
+      retries: 40
+volumes:
+  energyflow-pg: {}

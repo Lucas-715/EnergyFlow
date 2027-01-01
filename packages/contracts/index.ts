@@ -75,6 +75,10 @@ export type Calendar = {
   exceptions: Record<string, number[][]>;
 };
 export type Setting = { rate: string; config: Calendar; since: string };
+let bearer: string | undefined;
+export function setBearer(value: string) {
+  bearer = value;
+}
 export async function api<T>(
   path: string,
   role: Role,
@@ -85,7 +89,9 @@ export async function api<T>(
   const res = await fetch("/api/v1/" + path, {
     method: body ? method : "GET",
     headers: {
-      "x-demo-role": role,
+      ...(bearer
+        ? { authorization: "Bearer " + bearer }
+        : { "x-demo-role": role }),
       ...(body ? { "content-type": "application/json" } : {}),
     },
     body: body ? JSON.stringify(body) : undefined,

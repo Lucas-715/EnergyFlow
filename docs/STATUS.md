@@ -48,3 +48,7 @@ M2a confirmado em 7769671. Compilação TypeScript e 8 testes Jest aprovados (22
 ### M3–4 • operação no navegador
 
 API confirmada em 2055ef0. Vite gerou o painel e as cinco rotas. Jest/RTL 2 testes e Playwright 5 cenários aprovados em 19,5 s contra API e banco locais. Inspeção inicial em 1440/768/360, depois segunda passagem com erros e perfis. Ajustados eixo horário, escala móvel, indicação de B e linha de navegação. Evidências em docs/capturas e e2e/energy.spec.ts. Próximo • validar Storybook, inicialização limpa, perfis e automação.
+
+### M5 • identidades e inicialização
+
+Painel confirmado em 00ea054. PostgreSQL nativo 17.12 em loopback, isolado, passou 8 testes do BFF em 12,27 s. Keycloak 26.8.4 na JVM 21 importou o realm gerado localmente. `node tools/oidc-check.mjs` aprovou login S256 de reader e operator, acesso de serviço e 401 do cabeçalho de demo com NODE_ENV de produção. Nova rodada em PGlite com `npm test` passou Jest 10 e pytest 3. Compose sem execução neste host. Próximo • Storybook, contratos e automação de qualidade.
