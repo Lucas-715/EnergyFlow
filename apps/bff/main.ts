@@ -1,4 +1,6 @@
 import "reflect-metadata";
+import { counts, measure } from "./telemetry";
+import { schedule } from "./outbox";
 import { describeAPI } from "./contract";
 import { issuer, verifyIdentity } from "./auth";
 import {
@@ -47,7 +49,6 @@ import {
   room,
   config,
   stamp,
-  reconcile,
   week,
   begin,
   minute,
@@ -163,10 +164,20 @@ class Api {
   @access("ingest")
   @apiBody(z.array(reading).min(1).max(1000))
   batch(@Body() body: unknown) {
-    return ingest(db, body);
+    return measure("readings.batch", async () => {
+      const r = await ingest(db, body);
+      for (const result of [
+        "accepted",
+        "invalid",
+        "conflicts",
+        "duplicates",
+      ] as const)
+        counts.add(r[result], { result });
+      return r;
+    });
   }
   @Get("overview") summary(@Query() query: unknown) {
-    return overview(db.query, query);
+    return measure("overview", () => overview(db.query, query));
   }
   @Get("rooms") rooms() {
     return db.query("SELECT * FROM rooms ORDER BY id");
@@ -251,13 +262,13 @@ class Api {
         ...values,
         JSON.stringify(a.config),
       ]);
-      await reconcile(q, r);
+      await schedule(q, r);
       return a;
     });
   }
   @Get("demo/runs") runs() {
     return db.query(
-      "SELECT * FROM runs WHERE NOT loading ORDER BY created_at DESC",
+      "SELECT * FROM runs WHERE NOT loading OR observed>0 ORDER BY created_at DESC",
     );
   }
   @Post("demo/runs")
@@ -278,7 +289,7 @@ class Api {
       })
       .parse(body);
     const r = await getRun(db.query, id);
-    if (demo.busy.has(id) || r.scenario !== "replay")
+    if ((a.advance && demo.busy.has(id)) || r.scenario !== "replay")
       throw new ConflictException("Aguarde a reprodução ou crie uma nova.");
     await db.query("UPDATE runs SET speed=$2 WHERE id=$1", [id, a.speed]);
     return a.advance

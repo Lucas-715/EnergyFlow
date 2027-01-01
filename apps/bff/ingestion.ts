@@ -1,15 +1,7 @@
 import { z } from "zod";
+import { schedule } from "./outbox";
 import { Store } from "./store";
-import {
-  runId,
-  stamp,
-  room,
-  getRun,
-  begin,
-  week,
-  minute,
-  reconcile,
-} from "./domain";
+import { runId, stamp, room, getRun, begin, week, minute } from "./domain";
 export const reading = z.strictObject({
   schema_version: z.literal(1),
   run_id: runId,
@@ -100,7 +92,7 @@ export async function ingest(db: Store, body: unknown) {
         "UPDATE runs SET accepted=accepted+$2,duplicates=duplicates+$3 WHERE id=$1",
         [id, fresh.length, copies],
       );
-      if (!r.loading && fresh.length) await reconcile(q, r);
+      if (!r.loading && fresh.length) await schedule(q, r);
     }
     const result = {
       accepted: 0,

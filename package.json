@@ -27,7 +27,8 @@
     "sonar": "sonar-scanner",
     "build:remote": "vite build apps/alerts-remote",
     "remote": "node tools/serve-remote.mjs",
-    "test:remote": "node tools/remote-check.mjs --offline && node tools/serve-remote.mjs --check"
+    "test:remote": "node tools/remote-check.mjs --offline && node tools/serve-remote.mjs --check",
+    "worker": "node --env-file=.env dist/apps/bff/worker.js"
   },
   "dependencies": {
     "@electric-sql/pglite": "0.6.4",

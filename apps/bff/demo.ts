@@ -3,7 +3,8 @@ import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 import { ConflictException } from "@nestjs/common";
 import { z } from "zod";
-import { begin, iso, week, getRun, Run, initial, reconcile } from "./domain";
+import { schedule } from "./outbox";
+import { begin, iso, week, getRun, Run, initial } from "./domain";
 import { Store } from "./store";
 export const creation = z.object({
   seed: z.int().min(0).max(2147483647).default(42),
@@ -69,7 +70,7 @@ export class Demo {
           [id, to],
         );
         const r = await getRun(q, id, true);
-        await reconcile(q, r);
+        await schedule(q, r);
         return r;
       });
     } finally {

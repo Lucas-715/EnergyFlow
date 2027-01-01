@@ -60,3 +60,7 @@ M5 confirmado em 62151ca. Storybook 10.6.11 compilado após isolar cache e resol
 ### M7A • central independente
 
 Qualidade confirmada em 8218f18. Builds de apps/web e apps/alerts-remote concluídos. `tsc --noEmit` e `npm run test:remote` passaram. Com 4174 fechada, a recusa da conexão é esperada. Verificados aviso, nova tentativa, visão geral e detalhes. Com o módulo servido, a central v1 carregou o filtro de B no Chromium. Próximo • exercitar outbox e recuperação.
+
+### M7B e M7C • recuperação e telemetria
+
+M7A confirmado em fb23400. RabbitMQ 4.1.4 com plugin MQTT e PostgreSQL 17 nativos de teste. `node tools/queue-check.mjs` passou duas vezes. Repetição após reinício, 1 efeito, revisão de mensagem inválida, correlação e chegada de traces e métricas OTLP. Última amostra com atraso configurado de 250 ms mostrou 11 ms no lote e 332 ms no consumo. TypeScript e lint passaram. Painel Grafana preparado, sem renderização. Próximo • experimento temporal de 12 semanas.

@@ -1,0 +1,30 @@
+name: energyflow
+services:
+  rabbitmq:
+    image: rabbitmq:4.1.4-alpine
+    profiles: [events]
+    environment:
+      RABBITMQ_DEFAULT_USER: energyflow
+      RABBITMQ_DEFAULT_PASS: ${MQTT_PASSWORD:-}
+    command:
+      [
+        "sh",
+        "-ec",
+        'test -n "$$RABBITMQ_DEFAULT_PASS" && rabbitmq-plugins enable --offline rabbitmq_mqtt && exec rabbitmq-server',
+      ]
+    ports: ["127.0.0.1:5673:5672", "127.0.0.1:1884:1883"]
+    volumes: ["energyflow-mq:/var/lib/rabbitmq"]
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 5s
+      retries: 20
+  grafana:
+    image: grafana/otel-lgtm:0.11.8
+    profiles: [metrics]
+    ports: ["127.0.0.1:3000:3000", "127.0.0.1:4318:4318"]
+  sonar:
+    image: sonarqube:community
+    profiles: [quality]
+    ports: ["127.0.0.1:9001:9000"]
+volumes:
+  energyflow-mq: {}

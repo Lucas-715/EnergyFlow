@@ -1,0 +1,80 @@
+{
+  "title": "EnergyFlow • Operação",
+  "uid": "energyflow",
+  "schemaVersion": 39,
+  "refresh": "10s",
+  "time": {
+    "from": "now-30m",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "type": "timeseries",
+      "title": "Duração média (ms)",
+      "id": 1,
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by(name)(rate(energyflow_duration_milliseconds_sum[5m])) / sum by(name)(rate(energyflow_duration_milliseconds_count[5m]))"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "Leituras por resultado",
+      "id": 2,
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by(result)(increase(energyflow_readings_total[5m]))"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "Atraso médio da fila (ms)",
+      "id": 3,
+      "gridPos": {
+        "x": 0,
+        "y": 8,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "rate(energyflow_queue_lag_milliseconds_sum[5m])/rate(energyflow_queue_lag_milliseconds_count[5m])"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "Falhas",
+      "id": 4,
+      "gridPos": {
+        "x": 12,
+        "y": 8,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by(name)(increase(energyflow_failures_total[5m]))"
+        }
+      ]
+    }
+  ]
+}
