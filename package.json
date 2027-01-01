@@ -28,7 +28,8 @@
     "build:remote": "vite build apps/alerts-remote",
     "remote": "node tools/serve-remote.mjs",
     "test:remote": "node tools/remote-check.mjs --offline && node tools/serve-remote.mjs --check",
-    "worker": "node --env-file=.env dist/apps/bff/worker.js"
+    "worker": "node --env-file=.env dist/apps/bff/worker.js",
+    "report": "tsc tools/report.ts --strict --target ES2022 --esModuleInterop --module commonjs --skipLibCheck --outDir dist && node dist/tools/report.js tools/report-example.json"
   },
   "dependencies": {
     "@electric-sql/pglite": "0.6.4",

@@ -70,3 +70,7 @@ M7A confirmado em fb23400. RabbitMQ 4.1.4 com plugin MQTT e PostgreSQL 17 nativo
 Eventos e telemetria confirmados em c322b22. Dois testes pytest da previsão passaram. A semente 42 gerou 2.016 horas, MAE de 0,14801 kWh contra 0,30054 da semana anterior. Seis de seis episódios encontrados entre oito indicações. Chromium exibiu a tabela das 24 horas do primeiro dia de teste. Próximo • relatório diário, Helm e verificações finais.
 
 Correção de reprodutibilidade • o primeiro diff detectou CRLF no arquivo gerado no Windows. A saída passou a usar LF e foi formatada com Prettier.
+
+### M7E • infraestrutura opcional
+
+Previsão confirmada em c64bc5a. Relatório com compilação estrita, 120 amostras e repetição verificados em `npm run report` e asserção do handler. Helm 3.19.0 validou chart com lint e template sem falhas. Build do container, cluster e nuvem não executados. MongoDB adiado conforme decisão em docs/INFRA.md. Próximo • verificação de primeira inicialização, carga, documentação e revisão.

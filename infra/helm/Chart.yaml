@@ -1,0 +1,5 @@
+apiVersion: v2
+name: energyflow
+description: BFF e arquivos estáticos para demonstração com port-forward
+version: 0.1.0
+appVersion: "1.0.0"

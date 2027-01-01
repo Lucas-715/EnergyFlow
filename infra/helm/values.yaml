@@ -1,0 +1,3 @@
+image: energyflow-bff:1.0.0
+databaseSecret: energyflow-db
+issuer: https://id.example.invalid/realms/energyflow

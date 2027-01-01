@@ -1,0 +1,1087 @@
+{
+  "day": "2027-01-05",
+  "device_id": "A",
+  "run_id": "report",
+  "rows": [
+    {
+      "event_id": "report:A:0",
+      "recorded_at": "2027-01-05T19:00:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:1",
+      "recorded_at": "2027-01-05T19:01:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:2",
+      "recorded_at": "2027-01-05T19:02:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:3",
+      "recorded_at": "2027-01-05T19:03:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:4",
+      "recorded_at": "2027-01-05T19:04:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:5",
+      "recorded_at": "2027-01-05T19:05:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:6",
+      "recorded_at": "2027-01-05T19:06:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:7",
+      "recorded_at": "2027-01-05T19:07:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:8",
+      "recorded_at": "2027-01-05T19:08:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:9",
+      "recorded_at": "2027-01-05T19:09:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:10",
+      "recorded_at": "2027-01-05T19:10:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:11",
+      "recorded_at": "2027-01-05T19:11:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:12",
+      "recorded_at": "2027-01-05T19:12:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:13",
+      "recorded_at": "2027-01-05T19:13:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:14",
+      "recorded_at": "2027-01-05T19:14:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:15",
+      "recorded_at": "2027-01-05T19:15:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:16",
+      "recorded_at": "2027-01-05T19:16:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:17",
+      "recorded_at": "2027-01-05T19:17:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:18",
+      "recorded_at": "2027-01-05T19:18:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:19",
+      "recorded_at": "2027-01-05T19:19:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:20",
+      "recorded_at": "2027-01-05T19:20:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:21",
+      "recorded_at": "2027-01-05T19:21:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:22",
+      "recorded_at": "2027-01-05T19:22:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:23",
+      "recorded_at": "2027-01-05T19:23:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:24",
+      "recorded_at": "2027-01-05T19:24:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:25",
+      "recorded_at": "2027-01-05T19:25:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:26",
+      "recorded_at": "2027-01-05T19:26:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:27",
+      "recorded_at": "2027-01-05T19:27:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:28",
+      "recorded_at": "2027-01-05T19:28:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:29",
+      "recorded_at": "2027-01-05T19:29:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:30",
+      "recorded_at": "2027-01-05T19:30:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:31",
+      "recorded_at": "2027-01-05T19:31:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:32",
+      "recorded_at": "2027-01-05T19:32:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:33",
+      "recorded_at": "2027-01-05T19:33:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:34",
+      "recorded_at": "2027-01-05T19:34:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:35",
+      "recorded_at": "2027-01-05T19:35:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:36",
+      "recorded_at": "2027-01-05T19:36:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:37",
+      "recorded_at": "2027-01-05T19:37:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:38",
+      "recorded_at": "2027-01-05T19:38:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:39",
+      "recorded_at": "2027-01-05T19:39:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:40",
+      "recorded_at": "2027-01-05T19:40:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:41",
+      "recorded_at": "2027-01-05T19:41:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:42",
+      "recorded_at": "2027-01-05T19:42:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:43",
+      "recorded_at": "2027-01-05T19:43:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:44",
+      "recorded_at": "2027-01-05T19:44:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:45",
+      "recorded_at": "2027-01-05T19:45:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:46",
+      "recorded_at": "2027-01-05T19:46:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:47",
+      "recorded_at": "2027-01-05T19:47:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:48",
+      "recorded_at": "2027-01-05T19:48:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:49",
+      "recorded_at": "2027-01-05T19:49:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:50",
+      "recorded_at": "2027-01-05T19:50:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:51",
+      "recorded_at": "2027-01-05T19:51:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:52",
+      "recorded_at": "2027-01-05T19:52:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:53",
+      "recorded_at": "2027-01-05T19:53:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:54",
+      "recorded_at": "2027-01-05T19:54:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:55",
+      "recorded_at": "2027-01-05T19:55:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:56",
+      "recorded_at": "2027-01-05T19:56:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:57",
+      "recorded_at": "2027-01-05T19:57:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:58",
+      "recorded_at": "2027-01-05T19:58:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:59",
+      "recorded_at": "2027-01-05T19:59:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:60",
+      "recorded_at": "2027-01-05T20:00:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:61",
+      "recorded_at": "2027-01-05T20:01:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:62",
+      "recorded_at": "2027-01-05T20:02:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:63",
+      "recorded_at": "2027-01-05T20:03:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:64",
+      "recorded_at": "2027-01-05T20:04:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:65",
+      "recorded_at": "2027-01-05T20:05:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:66",
+      "recorded_at": "2027-01-05T20:06:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:67",
+      "recorded_at": "2027-01-05T20:07:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:68",
+      "recorded_at": "2027-01-05T20:08:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:69",
+      "recorded_at": "2027-01-05T20:09:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:70",
+      "recorded_at": "2027-01-05T20:10:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:71",
+      "recorded_at": "2027-01-05T20:11:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:72",
+      "recorded_at": "2027-01-05T20:12:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:73",
+      "recorded_at": "2027-01-05T20:13:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:74",
+      "recorded_at": "2027-01-05T20:14:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:75",
+      "recorded_at": "2027-01-05T20:15:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:76",
+      "recorded_at": "2027-01-05T20:16:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:77",
+      "recorded_at": "2027-01-05T20:17:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:78",
+      "recorded_at": "2027-01-05T20:18:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:79",
+      "recorded_at": "2027-01-05T20:19:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:80",
+      "recorded_at": "2027-01-05T20:20:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:81",
+      "recorded_at": "2027-01-05T20:21:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:82",
+      "recorded_at": "2027-01-05T20:22:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:83",
+      "recorded_at": "2027-01-05T20:23:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:84",
+      "recorded_at": "2027-01-05T20:24:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:85",
+      "recorded_at": "2027-01-05T20:25:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:86",
+      "recorded_at": "2027-01-05T20:26:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:87",
+      "recorded_at": "2027-01-05T20:27:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:88",
+      "recorded_at": "2027-01-05T20:28:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:89",
+      "recorded_at": "2027-01-05T20:29:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:90",
+      "recorded_at": "2027-01-05T20:30:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:91",
+      "recorded_at": "2027-01-05T20:31:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:92",
+      "recorded_at": "2027-01-05T20:32:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:93",
+      "recorded_at": "2027-01-05T20:33:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:94",
+      "recorded_at": "2027-01-05T20:34:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:95",
+      "recorded_at": "2027-01-05T20:35:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:96",
+      "recorded_at": "2027-01-05T20:36:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:97",
+      "recorded_at": "2027-01-05T20:37:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:98",
+      "recorded_at": "2027-01-05T20:38:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:99",
+      "recorded_at": "2027-01-05T20:39:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:100",
+      "recorded_at": "2027-01-05T20:40:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:101",
+      "recorded_at": "2027-01-05T20:41:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:102",
+      "recorded_at": "2027-01-05T20:42:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:103",
+      "recorded_at": "2027-01-05T20:43:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:104",
+      "recorded_at": "2027-01-05T20:44:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:105",
+      "recorded_at": "2027-01-05T20:45:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:106",
+      "recorded_at": "2027-01-05T20:46:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:107",
+      "recorded_at": "2027-01-05T20:47:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:108",
+      "recorded_at": "2027-01-05T20:48:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:109",
+      "recorded_at": "2027-01-05T20:49:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:110",
+      "recorded_at": "2027-01-05T20:50:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:111",
+      "recorded_at": "2027-01-05T20:51:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:112",
+      "recorded_at": "2027-01-05T20:52:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:113",
+      "recorded_at": "2027-01-05T20:53:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:114",
+      "recorded_at": "2027-01-05T20:54:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:115",
+      "recorded_at": "2027-01-05T20:55:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:116",
+      "recorded_at": "2027-01-05T20:56:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:117",
+      "recorded_at": "2027-01-05T20:57:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:118",
+      "recorded_at": "2027-01-05T20:58:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    },
+    {
+      "event_id": "report:A:119",
+      "recorded_at": "2027-01-05T20:59:00.000Z",
+      "power_avg_w": 1500,
+      "interval_s": 60,
+      "rate": "0.90",
+      "run_id": "report",
+      "device_id": "A"
+    }
+  ]
+}

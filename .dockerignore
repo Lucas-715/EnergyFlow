@@ -1,0 +1,15 @@
+**
+!package.json
+!pnpm-workspace.yaml
+!pnpm-lock.yaml
+!tsconfig*.json
+!apps/
+!apps/**
+!packages/
+!packages/**
+!infra/
+!infra/migrations/
+!infra/migrations/**
+**/node_modules
+**/dist
+**/.env*
