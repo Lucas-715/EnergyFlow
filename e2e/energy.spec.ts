@@ -71,3 +71,43 @@ test("visitante e operador, configurações e reenvio", async ({ page }) => {
   await page.getByText("Reenviar lote de B").click();
   await expect(page.getByRole("status")).toContainText("20 leituras repetidas");
 });
+test("reinicia sem apagar, acelera, pausa e registra resolução", async ({
+  page,
+}) => {
+  await page.goto("/demo");
+  await page.getByText("Iniciar nova execução").click();
+  await expect(page.getByText(/Pausado · Semente/)).toBeVisible({
+    timeout: 60000,
+  });
+  await expect(page).toHaveURL(/run=/);
+  const run = new URL(page.url()).searchParams.get("run");
+  await page.getByRole("button", { name: "10 min/s" }).click();
+  await expect(page.getByText(/10 min por ciclo/)).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: /05\/01\/2027 · 16:[1-5]/ }),
+  ).toBeVisible();
+  await page.getByText("Pausar").click();
+  await expect(page.getByText(/Pausado · Semente/)).toBeVisible();
+  await page.getByText("Avançar 4 horas").click();
+  await expect(
+    page.getByRole("heading", { name: /05\/01\/2027 · 20:/ }),
+  ).toBeVisible();
+  await page.getByRole("link", { name: "Ocorrências", exact: true }).click();
+  expect(new URL(page.url()).searchParams.get("run")).toBe(run);
+  const item = page.locator(".event").filter({ hasText: "Sala B" });
+  await item.click();
+  await page.getByRole("button", { name: "Reconhecer" }).click();
+  await expect(item).toContainText("Reconhecida");
+  await item.click();
+  await expect(
+    page.getByRole("button", { name: "Encerrar", exact: true }),
+  ).toBeDisabled();
+  await page.getByRole("textbox").fill("Atividade extraordinária");
+  await page.getByRole("button", { name: "Encerrar", exact: true }).click();
+  await expect(item).toContainText("Encerrada");
+  await page.reload();
+  await item.click();
+  await expect(page.getByRole("dialog")).toContainText(
+    "Atividade extraordinária",
+  );
+});

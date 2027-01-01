@@ -74,3 +74,7 @@ Correção de reprodutibilidade • o primeiro diff detectou CRLF no arquivo ger
 ### M7E • infraestrutura opcional
 
 Previsão confirmada em c64bc5a. Relatório com compilação estrita, 120 amostras e repetição verificados em `npm run report` e asserção do handler. Helm 3.19.0 validou chart com lint e template sem falhas. Build do container, cluster e nuvem não executados. MongoDB adiado conforme decisão em docs/INFRA.md. Próximo • verificação de primeira inicialização, carga, documentação e revisão.
+
+### M8a • evidências de aceitação
+
+Infra confirmada em ef6a8e2 e [CI aprovada](https://github.com/Lucas-715/EnergyFlow/actions/runs/53176924264). Instalação offline da árvore desse commit passou 11 Jest, 3 pytest e 5 E2E. Depois, mais quatro testes de componentes/cache e um fluxo E2E de pausa, aceleração e encerramento passaram isoladamente. `node tools/measure.mjs` validou SQL, API, CSV, reinício e 40 consultas sem erro. Gravação local de 180,28 segundos. Próximo • revisão final, documentação e suíte conjunta.
