@@ -1,0 +1,5 @@
+{
+  "extends": "./tsconfig.json",
+  "include": ["apps/bff/**/*.ts"],
+  "exclude": ["**/*.spec.ts"]
+}

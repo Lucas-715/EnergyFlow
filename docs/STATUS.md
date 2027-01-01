@@ -40,3 +40,7 @@ Checkpoint de preparação 6e610f3 conferido em origin/main. Falha inicial por a
 ### M2a • episódios
 
 M1 confirmado em f044498. `jest --runInBand` passou em 4 testes e `tsc --noEmit` passou. apps/bff/rules.ts considera o mesmo minuto dos dias anteriores válidos, pelo menos quatro e mediana positiva. Testados ausência, igualdade, exceção, fim, disparo e duração integral. Próximo • integrar migrations e executar Supertest com o BFF.
+
+### M2b • PostgreSQL e NestJS
+
+M2a confirmado em 7769671. Compilação TypeScript e 8 testes Jest aprovados (22,27 s na última rodada), incluindo Supertest em processo real, PGlite isolado, migration 001, importação HTTP via Python, 30.230 únicos, custos 2,70 e 5,40, C 50/60 e 61 linhas com cabeçalho. Concorrência, 401/403/404/409, validação por item, sobreposição, vigência à meia-noite e preservação do reconhecimento após atraso cobertos. Próximo • compilar React e validar os mesmos dados na tela.

@@ -7,9 +7,10 @@
     "node": ">=22.18"
   },
   "scripts": {
-    "test:api": "jest --runInBand apps/bff",
+    "test:api": "tsc -p tsconfig.api.json && jest --runInBand apps/bff",
     "test:sim": "python -m pytest tools/simulator -q",
-    "test": "pnpm test:api && pnpm test:sim"
+    "test": "pnpm test:api && pnpm test:sim",
+    "build:api": "tsc -p tsconfig.api.json"
   },
   "dependencies": {
     "@electric-sql/pglite": "0.6.4",
