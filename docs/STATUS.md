@@ -1,0 +1,34 @@
+# Diário de entrega
+
+## Preparação • 01/01/2027
+
+Pasta dedicada sem histórico, remoto oficial sem referências (exit 0), main nova, leitura e envio HTTPS conferidos, identidade local da conta verificada com noreply. Git 2.55, Node 24.18, Python 3.12. Docker, psql e pnpm ausentes do PATH. Originais e dados privados excluídos com git check-ignore. Dez páginas conferidas. Sem AGENTS.md aplicável.
+
+## Capacidades locais
+
+Inventário de projeto, usuário, plugins e catálogo inicial sem estas skills. Instaladas no projeto em .agents/skills, sem ativação global. Conferidos nomes, descrições, licenças, referências Markdown, ausência de links e igualdade de hash dos auxiliares. Instruções acessíveis por leitura local. As cinco estão instaladas, aguardando confirmação de recarga no seletor do host. A descoberta em disco encontrou os nove módulos. [Escopo e recarga](https://developers.openai.com/codex/skills/).
+
+|Origem|Revisão|Módulos validados|Uso previsto|
+|---|---|---|---|
+|obra/superpowers|522986dabe61efd8bee711a6ffe30df679cf6195|writing-plans, test-driven-development, systematic-debugging, verification-before-completion|Planejamento, teste, diagnóstico e confirmação locais|
+|mattpocock/skills|558baad362af1352fb24c7998d758ba15ed8d581|grill-me → grilling|Revisão manual, decisões delegadas pelo responsável|
+|DietrichGebert/ponytail|c01848810e995f356b91dfcf5d1d24fa8c5dda67|ponytail|Redução de dependências|
+|cloudflare/security-audit-skill|ff8913ca900023b4b50b7d0db54fb9c321d7d29f|security-audit|Revisão defensiva manual sem auditoria externa|
+|pbakaus/impeccable|b6ac55db8e4d880695f2a5f03dc39e9facf0e839|impeccable, referências e NOTICE|Aplicação manual das referências, sem launcher que baixa executável|
+
+## Matriz e plano de verificação
+
+|Página|Prioridade|Requisito|Arquivo alvo|Teste ou evidência esperada|Situação|
+|---|---|---|---|---|---|
+|1|P0|A e B|apps/bff|3 e 6 kWh, R$ 2,70 extra|pendente|
+|2|P0|Cinco rotas|apps/web|Playwright em três larguras|pendente|
+|3|P0|Eventos|tools/simulator|pytest, 30.230 únicos|pendente|
+|4|P0|Fluxo integrado|apps/bff|HTTP ao navegador|pendente|
+|5|P0|Persistência e perfis|infra|Supertest, isolamento e 403|pendente|
+|6|P0|Regras e previsão|apps/bff, tools|Jest, cobertura, MAE|pendente|
+|7|P1|Qualidade e extensões|.github, apps|CI, falha do remoto|pendente|
+|8|P0|Sequência e retomada|docs/STATUS.md|Diário por marco|documentado|
+|9|P2|Piloto físico|docs/MATERIAIS.md|Tabela e limites|pendente|
+|10|P1|Entrega|README.md, docs|Roteiro, teste limpo, desempenho|pendente|
+
+Próximo passo • criar e rodar o teste de 120 minutos com reenvio, inicialmente vermelho. Ao retomar, executar `git status -sb`, conferir origin e skills antes de continuar.
