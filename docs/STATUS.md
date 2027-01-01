@@ -36,3 +36,7 @@ Próximo passo • criar e rodar o teste de 120 minutos com reenvio, inicialment
 ### M1 • simulador e energia
 
 Checkpoint de preparação 6e610f3 conferido em origin/main. Falha inicial por ausência dos dois módulos. `pnpm test` passou com Jest 1 e pytest 3, `tsc --noEmit` sem erros. 120 minutos = 3 kWh e R$ 2,70 com ou sem duplicata. 30.250 mensagens, 30.230 únicas, cinco atrasos. Próximo comando • `pnpm test:api` para validar ingestão com PostgreSQL.
+
+### M2a • episódios
+
+M1 confirmado em f044498. `jest --runInBand` passou em 4 testes e `tsc --noEmit` passou. apps/bff/rules.ts considera o mesmo minuto dos dias anteriores válidos, pelo menos quatro e mediana positiva. Testados ausência, igualdade, exceção, fim, disparo e duração integral. Próximo • integrar migrations e executar Supertest com o BFF.
