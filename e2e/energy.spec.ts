@@ -24,12 +24,21 @@ for (const width of [1440, 768, 360])
     await expect(page.getByRole("dialog")).toBeVisible();
     await page.keyboard.press("Escape");
     await expect(event).toBeFocused();
+    await page.getByLabel("Prédio").selectOption("all");
+    await page.getByText("Dia inteiro").click();
     await page.getByLabel("Próximo dia").click();
     await page.reload();
+    await expect(page.getByText("Dia inteiro")).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+    await expect(page.getByLabel("Prédio")).toHaveValue("all");
     await expect(page.getByLabel("Período")).toHaveValue("2027-01-06");
     await page.getByLabel("Dia anterior").click();
     await page.locator("a.roomrow").last().click();
     await page.getByRole("button", { name: "17h – 18h" }).click();
+    await expect(page.locator(".coverage")).toContainText("83,33%");
+    await page.reload();
     await expect(page.locator(".coverage")).toContainText("83,33%");
     await expect(page.getByRole("table")).toContainText("Sem leitura");
     expect(

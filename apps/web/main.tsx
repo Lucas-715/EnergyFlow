@@ -189,6 +189,18 @@ function Evidence({
   );
 }
 
+function useFilter(key: string, defaultValue: string) {
+  const [p, update] = useSearchParams();
+  return [
+    p.get(key) ?? defaultValue,
+    (v: string) => {
+      const next = new URLSearchParams(p);
+      next.set(key, v);
+      update(next);
+    },
+  ] as const;
+}
+
 function Dashboard({
   data: d,
   open,
@@ -198,16 +210,20 @@ function Dashboard({
   open: (a: Alert) => void;
   search: string;
 }) {
-  const [zoom, setZoom] = useState(true),
+  const [display, setDisplay] = useFilter("chart", "shift"),
+    zoom = display !== "all",
     [calc, show] = useState(false);
-  const oneDay = d.rooms[0].timeline.length <= 1440 && d.run.observed >= 2400;
-  const prices = [...new Set(d.rooms.flatMap((r) => r.rates))];
+  const oneDay = new URLSearchParams(search).get("day") !== "week";
+  const rooms = d.rooms.filter(
+    (r) => Array.isArray(r.timeline) && Array.isArray(r.rates),
+  );
+  const prices = [...new Set(rooms.flatMap((r) => r.rates))];
   const total = d.rooms.reduce((n, r) => n + (r.kwh ?? 0), 0);
   const extra = d.alerts.filter((a) => a.kind === "extra");
   const gaps = d.alerts.filter((a) => a.kind === "offline");
   const max = Math.max(
     1500,
-    ...d.rooms.flatMap((r) => r.timeline.map((t) => t[1] ?? 0)),
+    ...rooms.flatMap((r) => r.timeline.map((t) => t[1] ?? 0)),
   );
   return (
     <>
@@ -221,7 +237,7 @@ function Dashboard({
                   <button
                     key={String(v)}
                     aria-pressed={zoom === v}
-                    onClick={() => setZoom(v)}
+                    onClick={() => setDisplay(v ? "shift" : "all")}
                   >
                     {v ? "15h – 21h" : "Dia inteiro"}
                   </button>
@@ -240,7 +256,12 @@ function Dashboard({
             </span>
             <small>Potência média em W</small>
           </div>
-          {d.rooms.map((r, i) => {
+          {rooms.length !== d.rooms.length && (
+            <p role="alert">
+              Série indisponível para uma das salas. Atualize os dados.
+            </p>
+          )}
+          {rooms.map((r, i) => {
             const samples =
               zoom && oneDay ? r.timeline.slice(900, 1260) : r.timeline;
             return (
@@ -259,7 +280,7 @@ function Dashboard({
                   samples={samples}
                   max={max}
                   height={76}
-                  axis={i === 2}
+                  axis={i === rooms.length - 1}
                 />
               </div>
             );
@@ -323,7 +344,7 @@ function Dashboard({
           <span>Cobertura</span>
           <span>Última potência</span>
         </div>
-        {d.rooms.map((r) => (
+        {rooms.map((r) => (
           <RoomCard key={r.id} room={r} href={"/rooms/" + r.id + search} />
         ))}
         <div className="foot">
@@ -365,9 +386,12 @@ function Details({
   search: string;
 }) {
   const [page, set] = useState(0),
-    [res, choose] = useState("minute");
+    [resolution, choose] = useFilter("resolution", "minute"),
+    res = resolution === "hour" ? "hour" : "minute";
   const [error, fail] = useState("");
-  const [zoom, focus] = useState(false);
+  const [slice, selectSlice] = useFilter("slice", "period");
+  const week = new URLSearchParams(search).get("day") === "week";
+  const zoom = !week && slice === "17";
   const range = new URLSearchParams(query);
   if (zoom) {
     const start = Date.parse(range.get("from")!);
@@ -408,9 +432,11 @@ function Details({
         </Link>
         <div className="actions">
           <button
+            disabled={week}
+            title={week ? "Selecione um dia para ampliar" : undefined}
             aria-pressed={zoom}
             onClick={() => {
-              focus(!zoom);
+              selectSlice(zoom ? "period" : "17");
               set(0);
             }}
           >
@@ -558,7 +584,9 @@ function App({ identity }: { identity: Awaited<ReturnType<typeof login>> }) {
   );
   const center = useCenter(params.get("mf") === "1");
   const day = params.get("day") || "2027-01-05",
-    run = params.get("run") || "demo-42";
+    run = /^[\w-]{1,60}$/.test(params.get("run") ?? "")
+      ? params.get("run")!
+      : "demo-42";
   const start = Date.parse(
     (day === "week"
       ? "2027-01-04"
@@ -570,7 +598,7 @@ function App({ identity }: { identity: Awaited<ReturnType<typeof login>> }) {
     run_id: run,
     from: new Date(start).toISOString(),
     to: new Date(start + 86400000 * (day === "week" ? 7 : 1)).toISOString(),
-    building: "Bloco 1",
+    ...(params.get("building") === "all" ? {} : { building: "Bloco 1" }),
   }).toString();
   const overview = useData<Overview>("overview?" + query, role, true);
   const d = overview.data,
@@ -664,12 +692,15 @@ function App({ identity }: { identity: Awaited<ReturnType<typeof login>> }) {
           <div className="actions">
             <label className="building">
               <Building2 />
-              Bloco 1<ChevronDown />
+              {params.get("building") === "all" ? "Todos" : "Bloco 1"}
+              <ChevronDown />
               <select
                 aria-label="Prédio"
-                onChange={() => set("building", "Bloco 1")}
+                value={params.get("building") === "all" ? "all" : "1"}
+                onChange={(e) => set("building", e.target.value)}
               >
-                <option>Bloco 1</option>
+                <option value="1">Bloco 1</option>
+                <option value="all">Todos os prédios</option>
               </select>
             </label>
             <DateRangePicker day={day} onChange={(v) => set("day", v)} />

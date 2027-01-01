@@ -78,3 +78,7 @@ Previsão confirmada em c64bc5a. Relatório com compilação estrita, 120 amostr
 ### M8a • evidências de aceitação
 
 Infra confirmada em ef6a8e2 e [CI aprovada](https://github.com/Lucas-715/EnergyFlow/actions/runs/53176924264). Instalação offline da árvore desse commit passou 11 Jest, 3 pytest e 5 E2E. Depois, mais quatro testes de componentes/cache e um fluxo E2E de pausa, aceleração e encerramento passaram isoladamente. `node tools/measure.mjs` validou SQL, API, CSV, reinício e 40 consultas sem erro. Gravação local de 180,28 segundos. Próximo • revisão final, documentação e suíte conjunta.
+
+### Revisão de persistência dos filtros
+
+Evidências confirmadas em 5f9309f. Reproduzido o retorno indevido de 83,33% para 99,31% após recarregar detalhes de C. Recorte horário, resolução, escala do painel e prédio passaram à URL. TypeScript, Vite e três testes Playwright com recarga passaram em 5,5 s. Próximo • `npm run verify` para fechar a revisão conjunta.
