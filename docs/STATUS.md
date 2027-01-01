@@ -64,3 +64,9 @@ Qualidade confirmada em 8218f18. Builds de apps/web e apps/alerts-remote conclu�
 ### M7B e M7C • recuperação e telemetria
 
 M7A confirmado em fb23400. RabbitMQ 4.1.4 com plugin MQTT e PostgreSQL 17 nativos de teste. `node tools/queue-check.mjs` passou duas vezes. Repetição após reinício, 1 efeito, revisão de mensagem inválida, correlação e chegada de traces e métricas OTLP. Última amostra com atraso configurado de 250 ms mostrou 11 ms no lote e 332 ms no consumo. TypeScript e lint passaram. Painel Grafana preparado, sem renderização. Próximo • experimento temporal de 12 semanas.
+
+### M7D • experimento independente
+
+Eventos e telemetria confirmados em c322b22. Dois testes pytest da previsão passaram. A semente 42 gerou 2.016 horas, MAE de 0,14801 kWh contra 0,30054 da semana anterior. Seis de seis episódios encontrados entre oito indicações. Chromium exibiu a tabela das 24 horas do primeiro dia de teste. Próximo • relatório diário, Helm e verificações finais.
+
+Correção de reprodutibilidade • o primeiro diff detectou CRLF no arquivo gerado no Windows. A saída passou a usar LF e foi formatada com Prettier.

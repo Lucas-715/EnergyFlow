@@ -1,0 +1,159 @@
+{
+  "seed": 42,
+  "depth": 4,
+  "validation": 0.10559,
+  "threshold": 0.36661,
+  "tree": 0.14801,
+  "previous": 0.30054,
+  "matches": 6,
+  "found": 8,
+  "total": 6,
+  "precision": 0.75,
+  "recall": 1.0,
+  "samples": [
+    {
+      "hour": 0,
+      "estimate": 0.13,
+      "previous": 0.252,
+      "actual": 0.057
+    },
+    {
+      "hour": 1,
+      "estimate": 0.12,
+      "previous": 0.113,
+      "actual": 0.092
+    },
+    {
+      "hour": 2,
+      "estimate": 0.117,
+      "previous": 0.055,
+      "actual": 0.15
+    },
+    {
+      "hour": 3,
+      "estimate": 0.117,
+      "previous": 0.227,
+      "actual": 0.231
+    },
+    {
+      "hour": 4,
+      "estimate": 0.12,
+      "previous": 0.17,
+      "actual": 0
+    },
+    {
+      "hour": 5,
+      "estimate": 0.12,
+      "previous": 0.222,
+      "actual": 0.015
+    },
+    {
+      "hour": 6,
+      "estimate": 0.12,
+      "previous": 0,
+      "actual": 0.102
+    },
+    {
+      "hour": 7,
+      "estimate": 0.123,
+      "previous": 0.161,
+      "actual": 0.05
+    },
+    {
+      "hour": 8,
+      "estimate": 1.199,
+      "previous": 0.028,
+      "actual": 0.148
+    },
+    {
+      "hour": 9,
+      "estimate": 1.266,
+      "previous": 1.407,
+      "actual": 1.406
+    },
+    {
+      "hour": 10,
+      "estimate": 1.365,
+      "previous": 0.093,
+      "actual": 1.38
+    },
+    {
+      "hour": 11,
+      "estimate": 1.453,
+      "previous": 1.699,
+      "actual": 1.63
+    },
+    {
+      "hour": 12,
+      "estimate": 0.119,
+      "previous": 1.558,
+      "actual": 0.133
+    },
+    {
+      "hour": 13,
+      "estimate": 1.541,
+      "previous": 1.518,
+      "actual": 1.699
+    },
+    {
+      "hour": 14,
+      "estimate": 1.541,
+      "previous": 1.561,
+      "actual": 1.583
+    },
+    {
+      "hour": 15,
+      "estimate": 1.535,
+      "previous": 1.685,
+      "actual": 1.665
+    },
+    {
+      "hour": 16,
+      "estimate": 1.498,
+      "previous": 1.502,
+      "actual": 1.794
+    },
+    {
+      "hour": 17,
+      "estimate": 1.462,
+      "previous": 0,
+      "actual": 0.261
+    },
+    {
+      "hour": 18,
+      "estimate": 0.122,
+      "previous": 0.101,
+      "actual": 0
+    },
+    {
+      "hour": 19,
+      "estimate": 0.123,
+      "previous": 0.153,
+      "actual": 0.928
+    },
+    {
+      "hour": 20,
+      "estimate": 0.122,
+      "previous": 0.131,
+      "actual": 0.116
+    },
+    {
+      "hour": 21,
+      "estimate": 0.122,
+      "previous": 0.046,
+      "actual": 0.089
+    },
+    {
+      "hour": 22,
+      "estimate": 0.122,
+      "previous": 0.011,
+      "actual": 0
+    },
+    {
+      "hour": 23,
+      "estimate": 0.123,
+      "previous": 0.294,
+      "actual": 0.169
+    }
+  ]
+}

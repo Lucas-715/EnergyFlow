@@ -1,3 +1,5 @@
+import experiment from "../../packages/contracts/forecast.json";
+import { num } from "../../packages/ui";
 import { useState, FormEvent } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { api, Role, Run, Setting } from "../../packages/contracts";
@@ -373,6 +375,51 @@ export function Demo({
             </button>
           </form>
         )}
+      </section>
+      <section className="panel form" style={{ gridColumn: "1/-1" }}>
+        <h2>Previsão horária · experimento independente</h2>
+        <p>
+          12 semanas sintéticas, com 8 para treino, 2 para validação e 2 para
+          teste. Os dados não correspondem às salas da demonstração.
+        </p>
+        <h3>Erro absoluto médio no teste</h3>
+        <p>
+          Árvores · {num(experiment.tree, 5)} kWh por hora
+          <br />
+          Semana anterior · {num(experiment.previous, 5)} kWh por hora
+        </p>
+        <p>
+          Falhas identificadas em {experiment.matches} de {experiment.total}{" "}
+          episódios. Precisão de {num(experiment.precision * 100, 0)}% e
+          revocação de {num(experiment.recall * 100, 0)}%. A amostra pequena e o
+          clima simulado limitam a generalização.
+        </p>
+        <details>
+          <summary>Conferir o primeiro dia de teste</summary>
+          <div className="scroll">
+            <table>
+              <caption>Demanda por hora em kWh</caption>
+              <thead>
+                <tr>
+                  <th>Hora</th>
+                  <th>Árvores</th>
+                  <th>Semana anterior</th>
+                  <th>Observado</th>
+                </tr>
+              </thead>
+              <tbody>
+                {experiment.samples.map((r) => (
+                  <tr key={r.hour}>
+                    <td>{r.hour}h</td>
+                    <td>{num(r.estimate, 3)}</td>
+                    <td>{num(r.previous, 3)}</td>
+                    <td>{num(r.actual, 3)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </details>
       </section>
     </div>
   );
