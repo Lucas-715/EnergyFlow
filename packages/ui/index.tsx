@@ -11,6 +11,11 @@ import {
   AlertTriangle,
 } from "lucide-react";
 import type { Room, Sample, Alert } from "../contracts";
+const tariffFormat = new Intl.NumberFormat("pt-BR", {
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 4,
+});
+export const tariff = (raw: string) => tariffFormat.format(Number(raw));
 export const money = (x: number | null) =>
   x === null
     ? "—"

@@ -136,3 +136,32 @@ test("reinicia sem apagar, acelera, pausa e registra resolução", async ({
     "Atividade extraordinária",
   );
 });
+
+test("aplica duas tarifas na mesma hora sem alterar a referência", async ({
+  page,
+}) => {
+  await page.goto("/demo");
+  await page.getByText("Iniciar nova execução").click();
+  await expect(page.getByText(/Pausado · Semente/)).toBeVisible({
+    timeout: 60000,
+  });
+  const run = new URL(page.url()).searchParams.get("run");
+  expect(run).toBeTruthy();
+  await page.getByText("Avançar 4 horas").click();
+  await expect(
+    page.getByRole("heading", { name: /05\/01\/2027 · 20:00/ }),
+  ).toBeVisible();
+  await page.getByRole("link", { name: "Configurações" }).click();
+  await page.getByLabel("Início em Fortaleza").fill("2027-01-05T17:30");
+  await page.getByLabel("Tarifa em R$/kWh").fill("1.1234");
+  await page.getByText("Salvar vigência").click();
+  await expect(page.getByRole("status")).toContainText("Vigência salva");
+  await page.goto("/rooms/B?run=" + run);
+  await page.getByText("17h – 18h").click();
+  await page.getByLabel("Resolução").selectOption("hour");
+  await expect(page.locator("tbody tr")).toHaveCount(1);
+  await expect(page.locator("tbody")).toContainText("0,90 / 1,1234");
+  await expect(page.locator(".detail h2")).toContainText("1,52");
+  await page.goto("/rooms/B");
+  await expect(page.locator(".detail h2")).toContainText("5,40");
+});

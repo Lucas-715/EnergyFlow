@@ -36,6 +36,7 @@ import {
   AlertPanel,
   EnergyChart,
   money,
+  tariff,
   num,
   time,
   stamp,
@@ -334,7 +335,7 @@ function Dashboard({
         <div className="between">
           <h2>Comparativo das salas</h2>
           <small>
-            Tarifa {prices.map((n) => money(+n)).join(" / ") || "—"}/kWh
+            Tarifa {prices.map((n) => "R$ " + tariff(n)).join(" / ") || "—"}/kWh
           </small>
         </div>
         <div className="roomrow head">
@@ -361,7 +362,7 @@ function Dashboard({
           </p>
           <p>
             O custo soma a energia de cada minuto vezes a tarifa vigente.
-            Tarifas no período em R$/kWh: {prices.join(", ")}.
+            Tarifas no período em R$/kWh: {prices.map(tariff).join(" / ")}.
           </p>
           <p>
             Cobertura = minutos válidos únicos ÷ minutos esperados até o relógio
@@ -499,7 +500,8 @@ function Details({
       {res === "hour" && (
         <p>
           Gráficos por minuto para preservar as lacunas. A tabela e o CSV usam
-          médias horárias.
+          médias horárias. Quando a tarifa muda na mesma hora, a tabela mostra
+          os valores na ordem de aplicação.
         </p>
       )}
       {res === "hour" && !detail.data ? (
@@ -574,7 +576,7 @@ function Details({
                     ? "Sem leitura"
                     : num(p.humidity_pct) + "%"}
                 </td>
-                <td>{p.rate}</td>
+                <td>{(p.rates ?? [p.rate]).map(tariff).join(" / ")}</td>
                 <td>
                   {p.valid}/{p.expected}
                 </td>

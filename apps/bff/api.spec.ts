@@ -240,6 +240,14 @@ test("virada do dia, vigência, sobreposição, correção tardia e histórico",
     .query(range)
     .expect(200);
   expect(b.rooms[1]).toMatchObject({ kwh: 0.5, cost: 0.5 });
+  const { body: hourly } = await client
+    .get("/rooms/B/series")
+    .set(reader)
+    .query({ ...range, resolution: "hour" })
+    .expect(200);
+  expect(hourly.points).toHaveLength(1);
+  expect(hourly.points[0]).toMatchObject({ kwh: 0.5, cost: 0.5, valid: 20 });
+  expect(hourly.points[0].rates).toEqual(["0.90", "1.1"]);
   expect(
     b.alerts.filter((a: { kind: string }) => a.kind === "extra"),
   ).toMatchObject([

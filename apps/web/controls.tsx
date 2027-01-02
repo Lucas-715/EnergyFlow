@@ -3,7 +3,7 @@ import { num } from "../../packages/ui";
 import { useState, FormEvent } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { api, Role, Run, Setting } from "../../packages/contracts";
-import { stamp, money } from "../../packages/ui";
+import { stamp, tariff } from "../../packages/ui";
 const days = [
   "Domingo",
   "Segunda",
@@ -106,7 +106,7 @@ export function Settings({ run, role }: Props) {
       {data?.map((d) => (
         <details key={d.since}>
           <summary>
-            {stamp(d.since)} · {money(+d.rate)}/kWh · {d.config.zone}
+            {stamp(d.since)} · R$ {tariff(d.rate)}/kWh · {d.config.zone}
           </summary>
           {d.config.days.map((v, i) => (
             <p key={i}>

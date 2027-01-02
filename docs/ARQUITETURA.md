@@ -87,6 +87,8 @@ curl -H "x-demo-role: reader" "http://127.0.0.1:3100/api/v1/rooms/C/series?run_i
 
 No PowerShell use curl.exe. Resumo da resposta da primeira consulta para B, omitindo a série e os demais campos, `{"id":"B","kwh":6,"cost":5.4,"valid":1440,"expected":1440}`. Os campos de tempo da série são milissegundos UTC. A resolução horária agrupa blocos de até 60 minutos a partir de from, com média apenas sobre valores válidos. Consulte a resolução minuto para localizar a falha com precisão.
 
+Na série horária, `rate` preserva a tarifa no início do bloco para compatibilidade. `rates` lista as tarifas distintas na ordem em que apareceram. O custo soma os minutos com suas respectivas tarifas. Uma mudança às 17h30, de R$ 0,90 para R$ 1,1234 por kWh, divide a hora em duas parcelas de 0,75 kWh para B. O valor de R$ 1,51755 aparece como R$ 1,52 no resumo dessa hora. O CSV mantém o custo sem arredondamento para centavos.
+
 GET alerts aceita run_id, room, state, kind, page, size e janela. Use archived=1 para registros substituídos. PATCH alerts/{id} exige a versão lida, run_id, state igual a ack ou closed e reason obrigatório no encerramento. Para um alerta na versão 1 o corpo de exemplo é `{"run_id":"demo-42","version":1,"state":"closed","reason":"Aula extraordinária confirmada"}`. Conflitos HTTP 409 exigem nova consulta.
 
 GET e POST settings/{id} unem tarifa e calendário por sala e vigência. Cada nova entrada assume o período até a próxima e guarda a versão anterior. O expediente aceita vários pares em minutos locais por dia, domingo no índice zero. Exceções substituem o dia. O fuso escolhido rege o calendário. A exibição permanece em Fortaleza. Os deslocamentos foram limitados aos fusos oferecidos e à semana fixa de janeiro de 2027.

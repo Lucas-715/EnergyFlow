@@ -786,6 +786,12 @@
                           },
                           "rate": {
                             "type": "string"
+                          },
+                          "rates": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
                           }
                         },
                         "required": [

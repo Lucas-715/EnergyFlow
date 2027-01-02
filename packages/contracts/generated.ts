@@ -592,6 +592,7 @@ export interface operations {
                             humidity_pct: number | null;
                             open: boolean;
                             rate: string;
+                            rates?: string[];
                         }[];
                     };
                 };

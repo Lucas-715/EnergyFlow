@@ -78,6 +78,7 @@ const responses: Record<string, z.ZodType> = {
         humidity_pct: nullable,
         open: yes,
         rate: s,
+        rates: z.array(s).optional(),
       }),
     ),
   }),

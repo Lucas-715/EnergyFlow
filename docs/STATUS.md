@@ -115,3 +115,9 @@ a2b39ff confirmado. axe-core 4.11.1 sinalizou a tabela de leituras em 360 px. At
 ### M8 • fechamento da entrega local
 
 b96e994 conferido na main remota. A CI de a2b39ff [passou](https://github.com/Lucas-715/EnergyFlow/actions/runs/53179102214). Suíte final na pasta principal com `npm run verify` passou em lint, build, 17 Jest, 5 pytest e 6 Playwright. Contratos regenerados sem diferenças. Conferidos 47 links locais, respostas 200 das cinco rotas e da saúde, 30.230 leituras após reinício e gitleaks sem achados no histórico anterior a este commit. Roteiro, matriz, resultados, limitações e notas publicados na documentação. Para retomar, execute `git status -sb` e siga a seção Como retomar acima. As verificações de serviços opcionais e a avaliação com pessoas permanecem separadas da entrega local.
+
+### Retomada após M8 • tarifas por hora e validação cruzada
+
+A main local, origin e o GitHub estavam em 3f1ffd0 com [CI aprovada](https://github.com/Lucas-715/EnergyFlow/actions/runs/53179487148). Releitura das dez páginas, prompt v4 e documentação concluída. Inventário dos nove módulos preservado. A API horária informava apenas a tarifa do primeiro minuto. O novo teste reproduziu a ausência da lista de tarifas. O contrato agora expõe os valores distintos e o painel apresenta até quatro casas na tarifa.
+
+A suíte principal passou 17 Jest, 5 pytest e 7 Playwright no Chromium. Os mesmos 7 fluxos passaram no Firefox. Em PostgreSQL 17.12 isolado, 11 testes do backend passaram. O novo confronto de SQL, API e CSV confirmou R$ 6,23775 na sala B com vigência às 17h30 e R$ 5,40 na execução original. Foram 40 consultas sem erros e p95 de 658 ms com testes em paralelo. As cinco rotas e a saúde responderam 200 em 3100, com 30.230 leituras originais. Para retomar execute `git status -sb`, confira origin e use `npm.cmd run verify`. Permanecem as verificações dependentes de contêineres, leitor de tela e participantes.

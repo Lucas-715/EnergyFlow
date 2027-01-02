@@ -89,22 +89,89 @@ try {
   await boot();
   assert.equal((await call("demo/runs")).length, 1);
   assert.equal((await call("overview?" + params)).run.accepted, 30230);
+  // Altera apenas a base descartável desta medição, após validar o reinício.
+  const headers = {
+    "x-demo-role": "operator",
+    "content-type": "application/json",
+  };
+  const created = await fetch(base + "demo/runs", {
+    method: "POST",
+    headers,
+    body: "{}",
+  });
+  assert.equal(created.status, 201);
+  const { id } = await created.json();
+  assert.notEqual(id, "demo-42");
+  const adjustedParams = params.replace("demo-42", id);
+  const [setting] = await call("settings/B?run_id=" + id);
+  const change = await fetch(base + "settings/B", {
+    method: "POST",
+    headers,
+    body: JSON.stringify({
+      run_id: id,
+      config: setting.config,
+      rate: 1.1234,
+      since: "2027-01-05T20:30:00Z",
+    }),
+  });
+  assert.equal(change.status, 201);
+  const updated = (await call("overview?" + adjustedParams)).rooms.find(
+    (r) => r.id === "B",
+  );
+  assert.equal(updated.kwh, 6);
+  assert.equal(updated.cost, 6.23775);
+  const hourly = await call(
+    "rooms/B/series?" + adjustedParams + "&resolution=hour&format=csv",
+  );
+  const totals = hourly
+    .trim()
+    .split("\n")
+    .slice(1)
+    .map((line) => Number(line.split(";")[5]));
+  assert.equal(totals.length, 24);
+  assert.equal(totals[17], 1.51755);
+  assert.equal(
+    Number(totals.reduce((a, b) => a + b, 0).toFixed(6)),
+    updated.cost,
+  );
   await stop();
   const db = await PGlite.create(path);
-  const results = await db.query(
-    `select device_id, count(*)::int n, (sum(power_avg_w*interval_s)/3600000)::float8 kwh, (sum(power_avg_w*interval_s*rate)/3600000)::float8 cost from readings e join tariffs t on t.run_id=e.run_id and t.room=e.device_id where e.run_id='demo-42' and recorded_at >= '2027-01-05 03:00Z' and recorded_at < '2027-01-06 03:00Z' group by device_id order by device_id`,
-  );
-  assert.deepEqual(
-    results.rows,
-    rooms.map((r) => ({
-      device_id: r.id,
-      n: r.valid,
-      kwh: r.kwh,
-      cost: r.cost,
-    })),
+  // Reconstrói a vigência no SQL sem usar o cálculo TypeScript do BFF.
+  async function byRun(run, expected) {
+    const results = await db.query(
+      `SELECT device_id, count(*)::int n,
+              (sum(power_avg_w * interval_s) / 3600000)::float8 kwh,
+              (sum(power_avg_w * interval_s * rate) / 3600000)::float8 cost
+       FROM readings e
+       JOIN LATERAL (
+         SELECT rate FROM tariffs t
+         WHERE t.run_id=e.run_id AND t.room=e.device_id AND t.since<=e.recorded_at
+         ORDER BY t.since DESC LIMIT 1
+       ) applied ON true
+       WHERE e.run_id=$1 AND recorded_at >= '2027-01-05 03:00Z'
+         AND recorded_at < '2027-01-06 03:00Z'
+       GROUP BY device_id ORDER BY device_id`,
+      [run],
+    );
+    assert.deepEqual(
+      results.rows,
+      expected.map((r) => ({
+        device_id: r.id,
+        n: r.valid,
+        kwh: r.kwh,
+        cost: r.cost,
+      })),
+    );
+  }
+  await byRun("demo-42", rooms);
+  await byRun(
+    id,
+    rooms.map((r) => (r.id === "B" ? updated : r)),
   );
   await db.close();
-  console.log("SQL = API, reinício idempotente");
+  console.log(
+    "SQL = API = CSV, reinício idempotente, B após mudança às 17h30 = R$ 6,23775",
+  );
 } finally {
   if (processRef?.exitCode === null) processRef.kill();
 }

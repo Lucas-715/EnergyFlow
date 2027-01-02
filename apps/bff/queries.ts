@@ -37,6 +37,9 @@ export function aggregate(rows: Point[], size: number) {
       at: p.at,
       open: p.open,
       rate: p.rate,
+      ...(size > 1
+        ? { rates: [...new Set(slice.map((row) => row.rate))] }
+        : {}),
       power_avg_w: avg("power_avg_w"),
       temperature_c: avg("temperature_c"),
       humidity_pct: avg("humidity_pct"),
